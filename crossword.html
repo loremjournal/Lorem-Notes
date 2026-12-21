@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Weekly Crossword — Lorem Journal</title>
+<meta name="description" content="Three grids every Sunday — poetry, flowers, manuscripts, old illustrators, and everyday life between the cells.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fdfcf9;--surface:#fdfcf9;--text:#14120f;--dim:#6f6a61;--border:#d8d3c8;--accent:#b42318;--on-accent:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text)}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.35;z-index:50;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E")}
+.font-news{font-family:"Newsreader",Georgia,"Times New Roman",serif}
+.font-franklin{font-family:"Libre Franklin","Helvetica Neue",Arial,sans-serif}
+main{max-width:1240px;margin:0 auto;padding:0 16px 64px}
+@media(min-width:640px){main{padding:0 24px 64px}}
+header.masthead{border-top:4px double var(--text);border-bottom:4px double var(--text);margin-top:16px;padding:10px 0;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 16px}
+.masthead .name{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;margin:0}
+@media(min-width:640px){.masthead .name{font-size:14px}}
+.diamond{display:inline-block;width:10px;height:10px;transform:rotate(45deg);background:var(--accent);flex:none}
+.masthead .date{font-size:13px;letter-spacing:.02em;color:var(--dim);margin:0}
+@media(min-width:640px){.masthead .date{font-size:14px}}
+.title-row{margin-top:24px;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px}
+h1{font-size:36px;line-height:1.15;font-weight:600;margin:0}
+@media(min-width:640px){h1{font-size:48px}}
+.subtitle{font-size:18px;font-style:italic;color:var(--dim);margin:4px 0 0}
+.level-box{text-align:right}
+.level-label{font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);margin:0}
+.levels{display:flex;margin-top:6px}
+.levels button{border:1px solid var(--text);background:transparent;color:var(--text);padding:6px 12px;font-size:13px;font-weight:600;cursor:pointer;border-radius:0;min-height:32px}
+.levels button+button{margin-left:-1px}
+.levels button[aria-pressed="true"]{background:var(--text);color:var(--bg)}
+.levels button:not([aria-pressed="true"]):hover{background:#efece4}
+.level-note{font-size:12px;color:var(--dim);margin:4px 0 0}
+.archive-note{font-size:16px;font-style:italic;margin:16px 0 0}
+.archive-note button{font-size:14px;font-weight:600;color:var(--accent);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+.solved-banner{margin-top:20px;border-top:2px solid var(--accent);border-bottom:2px solid var(--accent);padding:12px 0;text-align:center}
+.solved-banner .big{font-size:24px;font-weight:600;margin:0}
+.solved-banner .small{font-style:italic;color:var(--dim);margin:2px 0 0}
+.layout{margin-top:24px;display:flex;flex-direction:column;gap:32px}
+@media(min-width:820px){.layout{flex-direction:row;align-items:flex-start}}
+.grid-section{width:100%;max-width:680px;flex:none}
+.clue-bar{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-top:1px solid var(--text);border-bottom:1px solid var(--text);padding:8px 0}
+.clue-bar p{font-size:16px;line-height:1.35;margin:0;min-height:24px}
+@media(min-width:640px){.clue-bar p{font-size:18px}}
+.clue-bar .num{font-size:14px;font-weight:700;margin-right:8px}
+.clue-bar .len{color:var(--dim)}
+.clue-nav{display:flex;gap:4px;flex:none}
+.clue-nav button{border:1px solid var(--border);background:transparent;padding:4px 10px;font-size:14px;font-weight:700;cursor:pointer;border-radius:0;color:var(--text)}
+.grid-wrap{position:relative;margin-top:12px}
+.grid{display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:1px;border:2px solid var(--text);background:#8a857a}
+.cell{position:relative;aspect-ratio:1;border:0;padding:0;margin:0;background:var(--bg);cursor:pointer;border-radius:0;min-height:0;color:var(--text)}
+.cell.block{background:var(--text);cursor:default}
+.cell.in-word{background:#f6e8e4}
+.cell.selected{background:#f3d9d3;box-shadow:inset 0 0 0 2px var(--accent)}
+.cell.wrong{background:#f9e3df}
+.cell .number{position:absolute;top:1px;left:3px;font-size:8px;line-height:1;font-weight:600;color:var(--dim)}
+@media(min-width:640px){.cell .number{font-size:9px}}
+.cell .letter{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:clamp(16px,4.4vw,27px);line-height:1}
+.cell.wrong .letter,.cell.revealed .letter{color:var(--accent)}
+.cell .lock{position:absolute;right:3px;bottom:3px;width:4px;height:4px;transform:rotate(45deg);background:var(--accent)}
+#kbd{position:absolute;border:0;background:transparent;padding:0;color:transparent;caret-color:var(--accent);outline:none;font-size:16px;min-height:0}
+#kbd::selection{background:transparent}
+.progress{margin-top:16px}
+.progress .track{height:3px;width:100%;background:var(--border)}
+.progress .fill{height:100%;background:var(--accent);transition:width .3s}
+.progress p{font-size:13px;letter-spacing:.02em;color:var(--dim);margin:6px 0 0}
+.actions{margin-top:16px;display:flex;flex-wrap:wrap;gap:8px}
+.action{border:1px solid var(--text);background:transparent;color:var(--text);padding:8px 12px;font-size:13px;font-weight:600;letter-spacing:.02em;cursor:pointer;border-radius:0;min-height:32px}
+.action:hover,.action:active{background:var(--text);color:var(--bg)}
+.confirm{margin-top:16px;display:flex;flex-wrap:wrap;align-items:center;gap:8px;border-top:1px solid var(--accent);border-bottom:1px solid var(--accent);padding:12px 0}
+.confirm p{font-size:16px;margin:0}
+.confirm .danger{border-color:var(--accent);color:var(--accent)}
+.confirm .danger:hover{background:var(--accent);color:#fff}
+.notice{font-size:16px;font-style:italic;margin:12px 0 0}
+aside.clues{min-width:0;flex:1}
+.clue-cols{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.clue-cols h3{font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;margin:0}
+.clue-cols ol{list-style:none;margin:8px 0 0;padding:0}
+.clue-cols li button{display:flex;width:100%;align-items:baseline;gap:8px;padding:4px 6px;text-align:left;background:none;border:0;cursor:pointer;color:var(--text);border-radius:0}
+.clue-cols li button.active{background:#f6e8e4}
+.clue-cols .n{width:20px;flex:none;text-align:right;font-size:12px;font-weight:700}
+.clue-cols .t{font-size:15px;line-height:1.35}
+.clue-cols .t .len{color:var(--dim)}
+.clue-cols li.done .t{color:var(--accent);text-decoration:line-through;text-decoration-thickness:1px}
+section.archive{margin-top:56px;border-top:2px solid var(--text);padding-top:20px}
+section.archive h2{font-size:24px;font-weight:600;margin:0}
+section.archive .empty{font-size:16px;font-style:italic;color:var(--dim);margin:8px 0 0}
+section.archive ul{list-style:none;margin:12px 0 0;padding:0}
+section.archive li{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 16px;padding:12px 0;border-bottom:1px solid var(--border)}
+section.archive .wtitle{font-size:18px;line-height:1.35;margin:0}
+section.archive .wmeta{font-size:12px;letter-spacing:.02em;color:var(--dim);margin-left:8px}
+section.archive .wsub{font-size:13px;color:var(--dim);margin:2px 0 0}
+footer{border-top:4px double var(--text);margin-top:48px;padding-top:12px}
+footer p{font-size:14px;font-style:italic;color:var(--dim);margin:0}
+</style>
+</head>
+<body>
+<main>
+  <header class="masthead">
+    <p class="name font-franklin"><span class="diamond" aria-hidden="true"></span>The weekly crossword</p>
+    <p class="date font-franklin" id="masthead-date"></p>
+  </header>
+
+  <div class="title-row">
+    <div>
+      <h1 class="font-news" id="grid-title"></h1>
+      <p class="subtitle font-news">Tap a cell and write.</p>
+    </div>
+    <div class="level-box font-franklin">
+      <p class="level-label">This week&rsquo;s grids</p>
+      <div class="levels" role="group" aria-label="This week&rsquo;s grids" id="levels"></div>
+      <p class="level-note" id="level-note"></p>
+    </div>
+  </div>
+
+  <p class="archive-note font-news" id="archive-note" hidden>
+    An archive week is on the page.
+    <button type="button" class="font-franklin" id="back-latest">Back to the latest week</button>
+  </p>
+
+  <div class="solved-banner" id="solved-banner" role="status" hidden>
+    <p class="big font-news">Grid complete — well done.</p>
+    <p class="small font-news" id="solved-note"></p>
+  </div>
+
+  <div class="layout">
+    <section class="grid-section">
+      <div class="clue-bar">
+        <p class="font-news" id="current-clue" aria-live="polite"></p>
+        <div class="clue-nav">
+          <button type="button" class="font-franklin" id="prev-clue" aria-label="Previous unfinished clue">&uarr;</button>
+          <button type="button" class="font-franklin" id="next-clue" aria-label="Next unfinished clue">&darr;</button>
+        </div>
+      </div>
+
+      <div class="grid-wrap">
+        <div class="grid" id="grid" role="grid" aria-label="Crossword grid"></div>
+        <input id="kbd" aria-label="Letter entry for the grid" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" enterkeyhint="next">
+      </div>
+
+      <div class="progress">
+        <div class="track" role="progressbar" id="progress-track" aria-label="Progress in the grid" aria-valuemin="0" aria-valuenow="0">
+          <div class="fill" id="progress-fill" style="width:0%"></div>
+        </div>
+        <p class="font-franklin" id="progress-text"></p>
+      </div>
+
+      <div class="actions" id="actions">
+        <button type="button" class="action font-franklin" id="btn-check">Check</button>
+        <button type="button" class="action font-franklin" id="btn-reveal-letter">Reveal letter</button>
+        <button type="button" class="action font-franklin" id="btn-reveal-word">Reveal word</button>
+        <button type="button" class="action font-franklin" id="btn-reveal-grid">Reveal grid</button>
+        <button type="button" class="action font-franklin" id="btn-clear">Clear</button>
+      </div>
+      <div class="confirm" id="confirm" hidden>
+        <p class="font-news" id="confirm-text"></p>
+        <button type="button" class="action danger font-franklin" id="confirm-yes"></button>
+        <button type="button" class="action font-franklin" id="confirm-no">No, keep</button>
+      </div>
+      <p class="notice font-news" id="notice" role="status" hidden></p>
+    </section>
+
+    <aside class="clues">
+      <div class="clue-cols">
+        <div><h3 class="font-franklin">Across</h3><ol id="clues-across"></ol></div>
+        <div><h3 class="font-franklin">Down</h3><ol id="clues-down"></ol></div>
+      </div>
+    </aside>
+  </div>
+
+  <section class="archive">
+    <h2 class="font-news">Archive</h2>
+    <div id="archive-body"></div>
+  </section>
+
+  <footer>
+    <p class="font-news">Three new grids every Sunday morning, Algiers time — poetry, flowers, manuscripts, old illustrators, and everyday life between the cells. Progress is kept on this device.</p>
+  </footer>
+</main>
+
+<script>
+"use strict";
+const WEEKS = [{"week": 1, "date": "2026-12-27", "dateLabel": "Sunday, 27 December 2026", "grids": [{"level": "Easy", "title": "First Light in the Garden", "words": [{"answer": "POETRY", "row": 7, "col": 4, "dir": "A", "clue": "Writing in verse"}, {"answer": "GARDEN", "row": 3, "col": 6, "dir": "D", "clue": "Ground where flowers are grown"}, {"answer": "FLOWER", "row": 5, "col": 1, "dir": "A", "clue": "The blooming part of a plant"}, {"answer": "LETTER", "row": 5, "col": 2, "dir": "D", "clue": "A written message sent to someone"}, {"answer": "PAPER", "row": 7, "col": 4, "dir": "D", "clue": "Sheets made for writing on"}, {"answer": "VERSE", "row": 10, "col": 0, "dir": "A", "clue": "A line of a poem"}, {"answer": "LEAF", "row": 2, "col": 1, "dir": "D", "clue": "Green part of a plant, or of a book"}, {"answer": "PAGE", "row": 3, "col": 4, "dir": "A", "clue": "One side of a leaf in a book"}, {"answer": "ROOT", "row": 11, "col": 4, "dir": "A", "clue": "The part of a plant under the ground"}, {"answer": "MOON", "row": 10, "col": 6, "dir": "D", "clue": "It lights the night sky"}]}, {"level": "Medium", "title": "Twelve Feet in the Garden", "words": [{"answer": "ALEXANDRINE", "row": 7, "col": 2, "dir": "A", "clue": "Twelve syllables, and a caesura to breathe in"}, {"answer": "CALLIGRAPHY", "row": 4, "col": 3, "dir": "D", "clue": "Writing drawn as much as written"}, {"answer": "ILLUSTRATOR", "row": 0, "col": 6, "dir": "D", "clue": "Gives a face to other people's stories"}, {"answer": "MANUSCRIPT", "row": 5, "col": 11, "dir": "D", "clue": "Written by hand, before print"}, {"answer": "ENGRAVING", "row": 12, "col": 5, "dir": "A", "clue": "An image born from an incised plate"}, {"answer": "LIBRARY", "row": 2, "col": 9, "dir": "D", "clue": "A house where books sleep standing up"}, {"answer": "BINDING", "row": 3, "col": 8, "dir": "A", "clue": "It holds the pages together without smothering them"}, {"answer": "LETTER", "row": 14, "col": 8, "dir": "A", "clue": "A written message sent to someone"}, {"answer": "MARGIN", "row": 0, "col": 2, "dir": "A", "clue": "Where a reader answers in pencil"}, {"answer": "GARDEN", "row": 3, "col": 14, "dir": "D", "clue": "Ground where flowers are grown"}, {"answer": "PETAL", "row": 11, "col": 0, "dir": "A", "clue": "One of the tender pages of a flower"}, {"answer": "RHYME", "row": 14, "col": 1, "dir": "A", "clue": "Two endings that recognise each other"}, {"answer": "PAPER", "row": 8, "col": 1, "dir": "D", "clue": "Sheets made for writing on"}, {"answer": "QUILL", "row": 2, "col": 2, "dir": "A", "clue": "It wrote before it flew \u2014 or the other way round"}, {"answer": "ROSE", "row": 9, "col": 5, "dir": "A", "clue": "A flower with thorns"}]}, {"level": "Hard", "title": "The Margin Answers Back", "words": [{"answer": "ILLUMINATION", "row": 7, "col": 1, "dir": "A", "clue": "Gold laid into a manuscript page"}, {"answer": "BIBLIOPHILE", "row": 4, "col": 3, "dir": "D", "clue": "A keeper of shelves, gladly outnumbered"}, {"answer": "HONEYSUCKLE", "row": 9, "col": 2, "dir": "A", "clue": "A climber that sweetens a wall in June"}, {"answer": "MINIATURIST", "row": 3, "col": 8, "dir": "D", "clue": "A painter whose world fits inside a letter"}, {"answer": "BOOKBINDING", "row": 4, "col": 3, "dir": "A", "clue": "The craft that gives loose sheets a spine"}, {"answer": "PALIMPSEST", "row": 12, "col": 0, "dir": "A", "clue": "A page written over, the first text still breathing through"}, {"answer": "CAMELLIA", "row": 14, "col": 0, "dir": "A", "clue": "A winter flower with polished leaves"}, {"answer": "QUATRAIN", "row": 1, "col": 1, "dir": "D", "clue": "Four lines standing as one room"}, {"answer": "WINDOW", "row": 0, "col": 5, "dir": "D", "clue": "A frame the weather looks through"}, {"answer": "FLOWER", "row": 0, "col": 2, "dir": "A", "clue": "The blooming part of a plant"}, {"answer": "MARGIN", "row": 1, "col": 13, "dir": "D", "clue": "Where a reader answers in pencil"}, {"answer": "LETTER", "row": 9, "col": 11, "dir": "D", "clue": "A written message sent to someone"}, {"answer": "VELLUM", "row": 1, "col": 8, "dir": "A", "clue": "Prepared skin that carried medieval texts"}, {"answer": "PETAL", "row": 13, "col": 10, "dir": "A", "clue": "One of the tender pages of a flower"}, {"answer": "QUILL", "row": 10, "col": 14, "dir": "D", "clue": "It wrote before it flew \u2014 or the other way round"}]}]}];
+const SIZE = 15;
+const latestIndex = WEEKS.length - 1;
+let weekIndex = latestIndex;
+let levelIndex = 1; // Medium first, like a middle path; every grid stays open.
+
+const $ = (id) => document.getElementById(id);
+const key = (r, c) => r + "," + c;
+
+function buildModel(grid) {
+  const solution = new Map(), numbers = new Map(), byCell = new Map();
+  const starts = new Set(grid.words.map(w => key(w.row, w.col)));
+  let n = 0;
+  for (let r = 0; r < SIZE; r++) for (let c = 0; c < SIZE; c++)
+    if (starts.has(key(r, c))) numbers.set(key(r, c), ++n);
+  const entries = grid.words.map(w => {
+    const cells = [...w.answer].map((ch, i) => [w.row + (w.dir === "D" ? i : 0), w.col + (w.dir === "A" ? i : 0)]);
+    cells.forEach(([r, c], i) => {
+      solution.set(key(r, c), w.answer[i]);
+      const slot = byCell.get(key(r, c)) || {};
+      slot[w.dir] = null; // filled below once entry exists
+      byCell.set(key(r, c), slot);
+    });
+    return { word: w, number: numbers.get(key(w.row, w.col)), cells };
+  });
+  entries.forEach(e => e.cells.forEach(([r, c]) => { byCell.get(key(r, c))[e.word.dir] = e; }));
+  entries.sort((a, b) => a.number - b.number || (a.word.dir < b.word.dir ? -1 : 1));
+  return { solution, numbers, byCell, entries,
+           across: entries.filter(e => e.word.dir === "A"),
+           down: entries.filter(e => e.word.dir === "D") };
+}
+
+function storageKey(week, level) { return "lorem-crossword-" + week.date + "-" + level.toLowerCase(); }
+function loadProgress(week, level) {
+  try {
+    const raw = localStorage.getItem(storageKey(week, level));
+    if (raw) { const p = JSON.parse(raw);
+      return { letters: p.letters || {}, locked: new Set(p.locked || []),
+               revealed: new Set(p.revealed || []), wrong: new Set(p.wrong || []) }; }
+  } catch (e) { /* private mode: play without saving */ }
+  return { letters: {}, locked: new Set(), revealed: new Set(), wrong: new Set() };
+}
+function saveProgress() {
+  try {
+    localStorage.setItem(storageKey(week(), grid().level), JSON.stringify({
+      letters: progress.letters, locked: [...progress.locked],
+      revealed: [...progress.revealed], wrong: [...progress.wrong] }));
+  } catch (e) { /* ignore */ }
+}
+
+const week = () => WEEKS[weekIndex];
+const grid = () => week().grids[levelIndex];
+let model = null, progress = null;
+let selection = { r: 0, c: 0, dir: "A" };
+let confirmKind = null;
+
+function currentEntry() {
+  const slot = model.byCell.get(key(selection.r, selection.c));
+  return slot ? (slot[selection.dir] || slot.A || slot.D) : null;
+}
+function isSolved() {
+  for (const [k, ch] of model.solution) if (progress.letters[k] !== ch) return false;
+  return true;
+}
+function wordCorrect(entry) {
+  return entry.cells.every(([r, c], i) => progress.letters[key(r, c)] === entry.word.answer[i]);
+}
+function filledCount() {
+  return Object.keys(progress.letters).filter(k => model.solution.has(k)).length;
+}
+
+function openGrid() {
+  model = buildModel(grid());
+  progress = loadProgress(week(), grid().level);
+  const first = model.across[0] || model.entries[0];
+  selection = { r: first.cells[0][0], c: first.cells[0][1], dir: first.word.dir };
+  confirmKind = null;
+  render();
+}
+
+function render() {
+  const w = week(), g = grid();
+  $("masthead-date").textContent = w.dateLabel + " · Week No. " + String(w.week).padStart(3, "0");
+  $("grid-title").textContent = g.title;
+  $("level-note").textContent = "This grid: " + g.level.toLowerCase();
+  $("archive-note").hidden = weekIndex === latestIndex;
+
+  const levels = $("levels"); levels.innerHTML = "";
+  w.grids.forEach((gg, i) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.textContent = gg.level;
+    b.setAttribute("aria-pressed", i === levelIndex ? "true" : "false");
+    b.onclick = () => { levelIndex = i; openGrid(); };
+    levels.appendChild(b);
+  });
+
+  const entry = currentEntry();
+  $("current-clue").innerHTML = entry
+    ? '<span class="num font-franklin">' + entry.number + ". " + (entry.word.dir === "A" ? "Across" : "Down") + "</span>"
+      + escapeHtml(entry.word.clue) + ' <span class="len">(' + entry.word.answer.length + ")</span>"
+    : "Tap a cell.";
+  const inWord = new Set(entry ? entry.cells.map(([r, c]) => key(r, c)) : []);
+
+  const gridEl = $("grid"); gridEl.innerHTML = "";
+  for (let r = 0; r < SIZE; r++) for (let c = 0; c < SIZE; c++) {
+    const k = key(r, c);
+    if (!model.solution.has(k)) {
+      const d = document.createElement("div"); d.className = "cell block"; d.setAttribute("aria-hidden", "true");
+      gridEl.appendChild(d); continue;
+    }
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "cell"; b.setAttribute("role", "gridcell");
+    const letter = progress.letters[k] || "";
+    if (inWord.has(k)) b.classList.add("in-word");
+    if (selection.r === r && selection.c === c) b.classList.add("selected");
+    if (progress.wrong.has(k)) b.classList.add("wrong");
+    if (progress.revealed.has(k)) b.classList.add("revealed");
+    b.setAttribute("aria-label", "Row " + (r + 1) + ", column " + (c + 1) + (letter ? ", letter " + letter : ", empty")
+      + (progress.locked.has(k) ? ", locked" : ""));
+    const num = model.numbers.get(k);
+    b.innerHTML = (num ? '<span class="number font-franklin">' + num + "</span>" : "")
+      + '<span class="letter font-franklin">' + letter + "</span>"
+      + (progress.locked.has(k) && !progress.revealed.has(k) ? '<span class="lock" aria-hidden="true"></span>' : "");
+    b.onclick = () => selectCell(r, c);
+    gridEl.appendChild(b);
+  }
+
+  const kbd = $("kbd");
+  kbd.style.left = (selection.c * 100 / SIZE) + "%";
+  kbd.style.top = (selection.r * 100 / SIZE) + "%";
+  kbd.style.width = (100 / SIZE) + "%";
+  kbd.style.height = (100 / SIZE) + "%";
+
+  const total = model.solution.size, filled = filledCount(), solved = isSolved();
+  $("progress-fill").style.width = (total ? filled * 100 / total : 0) + "%";
+  $("progress-track").setAttribute("aria-valuenow", filled);
+  $("progress-track").setAttribute("aria-valuemax", total);
+  $("progress-text").textContent = filled + (filled === 1 ? " cell" : " cells") + " filled of " + total + (solved ? " · solved" : "");
+
+  $("solved-banner").hidden = !solved;
+  if (solved) {
+    const rev = progress.revealed.size;
+    $("solved-note").textContent = rev > 0
+      ? "Completed with " + rev + (rev === 1 ? " revealed letter." : " revealed letters.")
+      : "Without a single revealed letter.";
+  }
+
+  renderClues($("clues-across"), model.across, entry);
+  renderClues($("clues-down"), model.down, entry);
+  renderArchive();
+
+  $("actions").hidden = !!confirmKind;
+  $("confirm").hidden = !confirmKind;
+  if (confirmKind) {
+    $("confirm-text").textContent = confirmKind === "revealGrid"
+      ? "Reveal the whole grid?" : "Clear the whole grid, locked letters included?";
+    $("confirm-yes").textContent = confirmKind === "revealGrid" ? "Yes, reveal" : "Yes, clear";
+  }
+  saveProgress();
+}
+
+function renderClues(ol, entries, active) {
+  ol.innerHTML = "";
+  entries.forEach(entry => {
+    const li = document.createElement("li");
+    if (wordCorrect(entry)) li.className = "done";
+    const b = document.createElement("button");
+    b.type = "button";
+    if (entry === active) b.className = "active";
+    b.setAttribute("aria-label", "Clue " + entry.number + ": " + entry.word.clue + " (" + entry.word.answer.length + " letters)");
+    b.innerHTML = '<span class="n font-franklin">' + entry.number + '.</span>'
+      + '<span class="t font-news">' + escapeHtml(entry.word.clue)
+      + ' <span class="len">(' + entry.word.answer.length + ")</span></span>";
+    b.onclick = () => selectEntry(entry);
+    li.appendChild(b); ol.appendChild(li);
+  });
+}
+
+function renderArchive() {
+  const body = $("archive-body"); body.innerHTML = "";
+  const past = WEEKS.map((w, i) => [w, i]).filter(([, i]) => i !== latestIndex).reverse();
+  if (!past.length) {
+    const p = document.createElement("p");
+    p.className = "empty font-news";
+    p.textContent = "The first week is on the page; the archive begins next Sunday, three grids at a time.";
+    body.appendChild(p); return;
+  }
+  const ul = document.createElement("ul");
+  past.forEach(([w, i]) => {
+    const li = document.createElement("li");
+    const parts = w.grids.map(g => {
+      const m = buildModel(g), p = loadProgress(w, g.level);
+      const filled = Object.keys(p.letters).filter(k => m.solution.has(k)).length;
+      const solved = [...m.solution].every(([k, ch]) => p.letters[k] === ch);
+      return g.level + (solved ? " solved" : " " + filled + "/" + m.solution.size);
+    });
+    li.innerHTML = '<div><p class="wtitle font-news">Week No. ' + String(w.week).padStart(3, "0")
+      + '<span class="wmeta font-franklin">' + w.dateLabel + '</span></p>'
+      + '<p class="wsub font-franklin">' + parts.join(" · ") + "</p></div>";
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "action font-franklin";
+    b.textContent = weekIndex === i ? "On the page" : "Open";
+    b.onclick = () => { weekIndex = i; openGrid(); window.scrollTo({ top: 0, behavior: "smooth" }); };
+    li.appendChild(b); ul.appendChild(li);
+  });
+  body.appendChild(ul);
+}
+
+function escapeHtml(s) {
+  return s.replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
+}
+function focusKbd() { $("kbd").focus({ preventScroll: true }); }
+function notice(text) {
+  const el = $("notice");
+  el.hidden = !text; el.textContent = text || "";
+}
+
+function selectCell(r, c) {
+  const slot = model.byCell.get(key(r, c));
+  if (!slot) return;
+  if (selection.r === r && selection.c === c && slot.A && slot.D) {
+    selection.dir = selection.dir === "A" ? "D" : "A";
+  } else {
+    selection = { r, c, dir: slot[selection.dir] ? selection.dir : (slot.A ? "A" : "D") };
+  }
+  notice(""); render(); focusKbd();
+}
+function selectEntry(entry) {
+  const target = entry.cells.find(([r, c]) => !progress.letters[key(r, c)]) || entry.cells[0];
+  selection = { r: target[0], c: target[1], dir: entry.word.dir };
+  notice(""); render(); focusKbd();
+}
+function moveInWord(delta) {
+  const entry = currentEntry(); if (!entry) return;
+  const idx = entry.cells.findIndex(([r, c]) => r === selection.r && c === selection.c);
+  const next = entry.cells[idx + delta];
+  if (next) selection = { r: next[0], c: next[1], dir: entry.word.dir };
+}
+function typeLetter(letter) {
+  const k = key(selection.r, selection.c);
+  if (!progress.locked.has(k)) {
+    progress.letters[k] = letter;
+    progress.wrong.delete(k);
+  }
+  moveInWord(1); notice(""); render(); focusKbd();
+}
+function backspace() {
+  const k = key(selection.r, selection.c);
+  if (progress.letters[k] && !progress.locked.has(k)) {
+    delete progress.letters[k]; progress.wrong.delete(k);
+  } else {
+    moveInWord(-1);
+    const k2 = key(selection.r, selection.c);
+    if (!progress.locked.has(k2)) { delete progress.letters[k2]; progress.wrong.delete(k2); }
+  }
+  notice(""); render(); focusKbd();
+}
+function nextIncomplete(delta) {
+  const entries = model.entries;
+  const cur = currentEntry();
+  let idx = entries.indexOf(cur);
+  for (let step = 0; step < entries.length; step++) {
+    idx = (idx + delta + entries.length) % entries.length;
+    if (!wordCorrect(entries[idx])) { selectEntry(entries[idx]); return; }
+  }
+  notice("Every clue is complete.");
+}
+function verify() {
+  let right = 0, wrong = 0;
+  for (const [k, ch] of model.solution) {
+    const letter = progress.letters[k];
+    if (!letter) continue;
+    if (letter === ch) { progress.locked.add(k); progress.wrong.delete(k); right++; }
+    else { progress.wrong.add(k); wrong++; }
+  }
+  notice(wrong === 0
+    ? (right ? "Checked: every filled letter stands." : "Nothing filled yet.")
+    : "Checked: " + wrong + (wrong === 1 ? " letter" : " letters") + " marked in red, the rest locked in place.");
+  render(); focusKbd();
+}
+function revealCells(cells) {
+  cells.forEach(([r, c]) => {
+    const k = key(r, c);
+    if (progress.letters[k] !== model.solution.get(k)) progress.revealed.add(k);
+    progress.letters[k] = model.solution.get(k);
+    progress.locked.add(k); progress.wrong.delete(k);
+  });
+  notice(""); render(); focusKbd();
+}
+
+$("btn-check").onclick = verify;
+$("btn-reveal-letter").onclick = () => revealCells([[selection.r, selection.c]]);
+$("btn-reveal-word").onclick = () => { const e = currentEntry(); if (e) revealCells(e.cells); };
+$("btn-reveal-grid").onclick = () => { confirmKind = "revealGrid"; render(); };
+$("btn-clear").onclick = () => { confirmKind = "clear"; render(); };
+$("confirm-no").onclick = () => { confirmKind = null; render(); focusKbd(); };
+$("confirm-yes").onclick = () => {
+  if (confirmKind === "revealGrid") { confirmKind = null; revealCells([...model.solution.keys()].map(k => k.split(",").map(Number))); }
+  else { progress = { letters: {}, locked: new Set(), revealed: new Set(), wrong: new Set() };
+         confirmKind = null; notice(""); render(); focusKbd(); }
+};
+$("prev-clue").onclick = () => nextIncomplete(-1);
+$("next-clue").onclick = () => nextIncomplete(1);
+$("back-latest").onclick = () => { weekIndex = latestIndex; openGrid(); window.scrollTo({ top: 0, behavior: "smooth" }); };
+
+const kbd = $("kbd");
+kbd.addEventListener("click", () => {
+  const slot = model.byCell.get(key(selection.r, selection.c));
+  if (slot && slot.A && slot.D) { selection.dir = selection.dir === "A" ? "D" : "A"; render(); focusKbd(); }
+});
+kbd.addEventListener("input", () => {
+  const raw = kbd.value; kbd.value = "";
+  const last = raw.slice(-1).toUpperCase();
+  if (/^[A-Z]$/.test(last)) typeLetter(last);
+});
+kbd.addEventListener("keydown", (e) => {
+  if (e.key === "Backspace") { e.preventDefault(); backspace(); }
+  else if (e.key === "Enter") { e.preventDefault(); nextIncomplete(1); }
+  else if (e.key.startsWith("Arrow")) {
+    e.preventDefault();
+    const d = { ArrowUp: [-1, 0], ArrowDown: [1, 0], ArrowLeft: [0, -1], ArrowRight: [0, 1] }[e.key];
+    let r = selection.r + d[0], c = selection.c + d[1];
+    while (r >= 0 && r < SIZE && c >= 0 && c < SIZE && !model.solution.has(key(r, c))) { r += d[0]; c += d[1]; }
+    if (model.solution.has(key(r, c))) {
+      selection = { r, c, dir: (e.key === "ArrowLeft" || e.key === "ArrowRight") ? "A" : "D" };
+      const slot = model.byCell.get(key(r, c));
+      if (!slot[selection.dir]) selection.dir = slot.A ? "A" : "D";
+      render(); focusKbd();
+    }
+  }
+});
+
+openGrid();
+</script>
+</body>
+</html>
