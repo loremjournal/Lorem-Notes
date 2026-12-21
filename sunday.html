@@ -45,7 +45,6 @@ footer .line{font-size:15px;font-style:italic;color:var(--dim);margin:0}
 <body>
 <main>
 <header class="masthead"><h1><span class="diamond"></span><span data-i18n="masthead">Every Sunday</span><span class="diamond"></span></h1></header>
-<p class="subtitle" data-i18n="subtitle">Two Sunday rituals, one page.</p>
 <div class="cards">
 <a class="card" href="crossword.html">
 <span class="motif" id="motif-crossword" aria-hidden="true"></span>
@@ -76,10 +75,10 @@ footer .line{font-size:15px;font-style:italic;color:var(--dim);margin:0}
 <script>
 "use strict";
 var I18N={
-en:{masthead:"Every Sunday",subtitle:"Two Sunday rituals, one page.",cwSub:"Three grids, four languages.",cwDetail:"Easy · Medium · Hard — answers next Sunday, then they leave the page.",cwOpen:"Open the crossword →",ffSub:"Hidden flowers, no explosions.",ffDetail:"Numbers count the flowers sleeping nearby.",ffOpen:"Enter the field →",footer:"New grids and a new field every Sunday morning.",langLabel:"Language"},
-fr:{masthead:"Chaque dimanche",subtitle:"Deux rituels du dimanche, une seule page.",cwSub:"Trois grilles, quatre langues.",cwDetail:"Facile · Moyen · Difficile — réponses dimanche prochain, puis elles quittent la page.",cwOpen:"Ouvrir le mot croisé →",ffSub:"Des fleurs cachées, aucune explosion.",ffDetail:"Les chiffres comptent les fleurs qui dorment à côté.",ffOpen:"Entrer dans le champ →",footer:"Nouvelles grilles et nouveau champ chaque dimanche matin.",langLabel:"Langue"},
-ar:{masthead:"كل أحد",subtitle:"طقسان ليوم الأحد، في صفحة واحدة.",cwSub:"ثلاث شبكات، أربع لغات.",cwDetail:"سهل · متوسط · صعب — الإجابات الأحد المقبل، ثم تغادر الصفحة.",cwOpen:"افتح الكلمات المتقاطعة ←",ffSub:"زهور مختبئة، بلا انفجارات.",ffDetail:"الأرقام تعدّ الزهور النائمة في الجوار.",ffOpen:"ادخل الحقل ←",footer:"شبكات جديدة وحقل جديد كل صباح أحد.",langLabel:"اللغة"},
-es:{masthead:"Cada domingo",subtitle:"Dos rituales de domingo, una sola página.",cwSub:"Tres rejillas, cuatro idiomas.",cwDetail:"Fácil · Medio · Difícil — respuestas el próximo domingo, luego dejan la página.",cwOpen:"Abrir el crucigrama →",ffSub:"Flores escondidas, sin explosiones.",ffDetail:"Los números cuentan las flores que duermen cerca.",ffOpen:"Entrar en el campo →",footer:"Rejillas nuevas y un campo nuevo cada domingo por la mañana.",langLabel:"Idioma"}
+en:{masthead:"Every Sunday",cwSub:"Three grids, four languages.",cwDetail:"Easy · Medium · Hard — answers next Sunday, then they leave the page.",cwOpen:"Open the crossword →",ffSub:"Hidden flowers, no explosions.",ffDetail:"Numbers count the flowers sleeping nearby.",ffOpen:"Enter the field →",footer:"New grids and a new field every Sunday morning.",langLabel:"Language"},
+fr:{masthead:"Chaque dimanche",cwSub:"Trois grilles, quatre langues.",cwDetail:"Facile · Moyen · Difficile — réponses dimanche prochain, puis elles quittent la page.",cwOpen:"Ouvrir le mot croisé →",ffSub:"Des fleurs cachées, aucune explosion.",ffDetail:"Les chiffres comptent les fleurs qui dorment à côté.",ffOpen:"Entrer dans le champ →",footer:"Nouvelles grilles et nouveau champ chaque dimanche matin.",langLabel:"Langue"},
+ar:{masthead:"كل أحد",cwSub:"ثلاث شبكات، أربع لغات.",cwDetail:"سهل · متوسط · صعب — الإجابات الأحد المقبل، ثم تغادر الصفحة.",cwOpen:"افتح الكلمات المتقاطعة ←",ffSub:"زهور مختبئة، بلا انفجارات.",ffDetail:"الأرقام تعدّ الزهور النائمة في الجوار.",ffOpen:"ادخل الحقل ←",footer:"شبكات جديدة وحقل جديد كل صباح أحد.",langLabel:"اللغة"},
+es:{masthead:"Cada domingo",cwSub:"Tres rejillas, cuatro idiomas.",cwDetail:"Fácil · Medio · Difícil — respuestas el próximo domingo, luego dejan la página.",cwOpen:"Abrir el crucigrama →",ffSub:"Flores escondidas, sin explosiones.",ffDetail:"Los números cuentan las flores que duermen cerca.",ffOpen:"Entrar en el campo →",footer:"Rejillas nuevas y un campo nuevo cada domingo por la mañana.",langLabel:"Idioma"}
 };
 function flower(cx,cy,R){
   var s="";
