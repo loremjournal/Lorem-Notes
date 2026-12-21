@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Every Sunday — Crossword &amp; Flower Field</title>
+<meta name="description" content="The Weekly Crossword and The Flower Field, every Sunday.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Libre+Franklin:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fdfcf9;--text:#14120f;--dim:#6f6a61;--border:#d8d3c8;--accent:#b42318;--cream:#f3ead8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Newsreader",Georgia,"Times New Roman",serif}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.35;z-index:50;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E")}
+main{max-width:980px;margin:0 auto;padding:0 16px 56px}
+@media(min-width:640px){main{padding:0 24px 64px}}
+header.masthead{border-top:4px double var(--text);border-bottom:4px double var(--text);margin-top:16px;padding:14px 0;text-align:center}
+.diamond{display:inline-block;width:10px;height:10px;transform:rotate(45deg);background:var(--accent);vertical-align:middle}
+h1{font-size:15px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;margin:0;font-family:"Libre Franklin","Helvetica Neue",Arial,sans-serif}
+h1 .diamond{margin:0 14px}
+.subtitle{font-size:20px;font-style:italic;color:var(--dim);text-align:center;margin:26px 0 6px}
+@media(min-width:640px){.subtitle{font-size:23px}}
+.cards{display:grid;grid-template-columns:1fr;gap:18px;margin-top:26px}
+@media(min-width:720px){.cards{grid-template-columns:1fr 1fr;gap:24px}}
+a.card{display:block;text-decoration:none;color:var(--text);border:1px solid var(--text);background:var(--bg);padding:22px 22px 20px;transition:background .18s ease,transform .18s ease,box-shadow .18s ease}
+a.card:hover,a.card:focus-visible{background:var(--cream);transform:translateY(-3px);box-shadow:0 6px 0 0 var(--text);outline:none}
+a.card:active{transform:translateY(0);box-shadow:none}
+.motif{display:flex;justify-content:center;margin:4px 0 18px}
+.motif svg{width:min(240px,70vw);height:auto;display:block}
+.card h2{font-size:30px;line-height:1.15;font-weight:600;margin:0;text-align:center}
+.card .sub{font-size:18px;font-style:italic;color:var(--dim);text-align:center;margin:8px 0 0}
+.card .detail{font-size:15px;color:var(--dim);text-align:center;margin:12px 0 0;line-height:1.5}
+.card .open{display:block;text-align:center;margin-top:18px;font-family:"Libre Franklin","Helvetica Neue",Arial,sans-serif;font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}
+footer{margin-top:40px;border-top:4px double var(--text);padding-top:16px;text-align:center}
+footer .line{font-size:15px;font-style:italic;color:var(--dim);margin:0}
+.lang-label{font-family:"Libre Franklin","Helvetica Neue",Arial,sans-serif;font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);margin:26px 0 8px}
+.langs{display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:center}
+.langs button{border:none;background:none;cursor:pointer;font-family:"Newsreader",Georgia,serif;font-size:16px;color:var(--dim);padding:4px 2px;border-bottom:1px solid transparent}
+.langs button:hover{color:var(--text)}
+.langs button[aria-pressed="true"]{color:var(--text);border-bottom-color:var(--accent)}
+[dir="rtl"] body,[dir="rtl"] .subtitle,[dir="rtl"] .card .sub,[dir="rtl"] .card .detail,[dir="rtl"] footer .line{font-family:"Amiri","Newsreader",Georgia,serif}
+</style>
+</head>
+<body>
+<main>
+<header class="masthead"><h1><span class="diamond"></span><span data-i18n="masthead">Every Sunday</span><span class="diamond"></span></h1></header>
+<p class="subtitle" data-i18n="subtitle">Two Sunday rituals, one page.</p>
+<div class="cards">
+<a class="card" href="crossword.html">
+<span class="motif" id="motif-crossword" aria-hidden="true"></span>
+<h2>The Weekly Crossword</h2>
+<p class="sub" data-i18n="cwSub">Three grids, four languages.</p>
+<p class="detail" data-i18n="cwDetail">Easy · Medium · Hard — answers next Sunday, then they leave the page.</p>
+<span class="open" data-i18n="cwOpen">Open the crossword →</span>
+</a>
+<a class="card" href="minesweeper.html">
+<span class="motif" id="motif-field" aria-hidden="true"></span>
+<h2>The Flower Field</h2>
+<p class="sub" data-i18n="ffSub">Hidden flowers, no explosions.</p>
+<p class="detail" data-i18n="ffDetail">Numbers count the flowers sleeping nearby.</p>
+<span class="open" data-i18n="ffOpen">Enter the field →</span>
+</a>
+</div>
+<footer>
+<p class="line" data-i18n="footer">New grids and a new field every Sunday morning.</p>
+<p class="lang-label" data-i18n="langLabel">Language</p>
+<div class="langs" id="langs">
+<button type="button" data-lang="en">English</button>
+<button type="button" data-lang="fr">Français</button>
+<button type="button" data-lang="ar">العربية</button>
+<button type="button" data-lang="es">Español</button>
+</div>
+</footer>
+</main>
+<script>
+"use strict";
+var I18N={
+en:{masthead:"Every Sunday",subtitle:"Two Sunday rituals, one page.",cwSub:"Three grids, four languages.",cwDetail:"Easy · Medium · Hard — answers next Sunday, then they leave the page.",cwOpen:"Open the crossword →",ffSub:"Hidden flowers, no explosions.",ffDetail:"Numbers count the flowers sleeping nearby.",ffOpen:"Enter the field →",footer:"New grids and a new field every Sunday morning.",langLabel:"Language"},
+fr:{masthead:"Chaque dimanche",subtitle:"Deux rituels du dimanche, une seule page.",cwSub:"Trois grilles, quatre langues.",cwDetail:"Facile · Moyen · Difficile — réponses dimanche prochain, puis elles quittent la page.",cwOpen:"Ouvrir le mot croisé →",ffSub:"Des fleurs cachées, aucune explosion.",ffDetail:"Les chiffres comptent les fleurs qui dorment à côté.",ffOpen:"Entrer dans le champ →",footer:"Nouvelles grilles et nouveau champ chaque dimanche matin.",langLabel:"Langue"},
+ar:{masthead:"كل أحد",subtitle:"طقسان ليوم الأحد، في صفحة واحدة.",cwSub:"ثلاث شبكات، أربع لغات.",cwDetail:"سهل · متوسط · صعب — الإجابات الأحد المقبل، ثم تغادر الصفحة.",cwOpen:"افتح الكلمات المتقاطعة ←",ffSub:"زهور مختبئة، بلا انفجارات.",ffDetail:"الأرقام تعدّ الزهور النائمة في الجوار.",ffOpen:"ادخل الحقل ←",footer:"شبكات جديدة وحقل جديد كل صباح أحد.",langLabel:"اللغة"},
+es:{masthead:"Cada domingo",subtitle:"Dos rituales de domingo, una sola página.",cwSub:"Tres rejillas, cuatro idiomas.",cwDetail:"Fácil · Medio · Difícil — respuestas el próximo domingo, luego dejan la página.",cwOpen:"Abrir el crucigrama →",ffSub:"Flores escondidas, sin explosiones.",ffDetail:"Los números cuentan las flores que duermen cerca.",ffOpen:"Entrar en el campo →",footer:"Rejillas nuevas y un campo nuevo cada domingo por la mañana.",langLabel:"Idioma"}
+};
+function flower(cx,cy,R){
+  var s="";
+  for(var i=0;i<5;i++){var a=i*2*Math.PI/5-Math.PI/2;
+    var px=cx+Math.cos(a)*R*0.55, py=cy+Math.sin(a)*R*0.55, pr=R*0.42;
+    s+='<ellipse cx="'+px.toFixed(1)+'" cy="'+py.toFixed(1)+'" rx="'+pr.toFixed(1)+'" ry="'+(pr*0.82).toFixed(1)+'" fill="#e8548c"/>';}
+  s+='<circle cx="'+cx+'" cy="'+cy+'" r="'+(R*0.28).toFixed(1)+'" fill="#fad678"/>';
+  return s;
+}
+function crosswordMotif(){
+  var n=7,c=34,black={"0,3":1,"1,1":1,"1,5":1,"2,3":1,"3,0":1,"3,6":1,"4,3":1,"5,1":1,"5,5":1,"6,3":1};
+  var blooms={"0,0":1,"2,5":1,"4,1":1,"6,6":1,"3,3":1};
+  var s='<svg viewBox="0 0 '+(n*c)+' '+(n*c)+'" role="img">';
+  for(var r=0;r<n;r++)for(var col=0;col<n;col++){
+    var x=col*c,y=r*c,k=r+","+col;
+    if(black[k])s+='<rect x="'+x+'" y="'+y+'" width="'+c+'" height="'+c+'" fill="#14120f"/>';
+    else{s+='<rect x="'+x+'" y="'+y+'" width="'+c+'" height="'+c+'" fill="#fdfcf9" stroke="#14120f" stroke-width="1.6"/>';
+      if(blooms[k])s+=flower(x+c/2,y+c/2,c*0.42);}
+  }
+  return s+"</svg>";
+}
+function fieldMotif(){
+  var n=7,c=34;
+  var revealed={"0,0":1,"0,1":1,"0,2":2,"1,0":1,"1,1":2,"1,2":0,"2,0":0,"2,1":1,"2,2":2,"3,1":1,"3,2":1};
+  var buds={"0,5":1,"2,4":1,"5,1":1};
+  var cols={1:"#466e46",2:"#966e1e",3:"#b42318"};
+  var s='<svg viewBox="0 0 '+(n*c)+' '+(n*c)+'" role="img">';
+  for(var r=0;r<n;r++)for(var col=0;col<n;col++){
+    var x=col*c,y=r*c,k=r+","+col;
+    if(k in revealed){
+      s+='<rect x="'+x+'" y="'+y+'" width="'+c+'" height="'+c+'" fill="#f3ead8" stroke="#d8d3c8" stroke-width="1.6"/>';
+      if(revealed[k])s+='<text x="'+(x+c/2)+'" y="'+(y+c/2+7)+'" text-anchor="middle" font-family="Newsreader,Georgia,serif" font-weight="600" font-size="20" fill="'+cols[revealed[k]]+'">'+revealed[k]+'</text>';
+    }else{
+      s+='<rect x="'+x+'" y="'+y+'" width="'+c+'" height="'+c+'" fill="#fdfcf9" stroke="#14120f" stroke-width="2.2"/>';
+      if(buds[k])s+='<ellipse cx="'+(x+c/2)+'" cy="'+(y+c/2)+'" rx="6" ry="8" fill="#c42c48"/>';
+    }
+  }
+  s+=flower(5*c+c/2,5*c+c/2,c*0.44);
+  return s+"</svg>";
+}
+document.getElementById("motif-crossword").innerHTML=crosswordMotif();
+document.getElementById("motif-field").innerHTML=fieldMotif();
+function setLang(lang){
+  if(!I18N[lang])lang="en";
+  document.documentElement.lang=lang;
+  document.documentElement.dir=(lang==="ar")?"rtl":"ltr";
+  var nodes=document.querySelectorAll("[data-i18n]");
+  for(var i=0;i<nodes.length;i++){var key=nodes[i].getAttribute("data-i18n");if(I18N[lang][key])nodes[i].textContent=I18N[lang][key];}
+  var btns=document.querySelectorAll("#langs button");
+  for(var j=0;j<btns.length;j++)btns[j].setAttribute("aria-pressed",btns[j].getAttribute("data-lang")===lang?"true":"false");
+  try{localStorage.setItem("lorem-sunday-lang",lang);}catch(e){}
+}
+var saved="en";try{saved=localStorage.getItem("lorem-sunday-lang")||"en";}catch(e){}
+setLang(saved);
+document.getElementById("langs").addEventListener("click",function(ev){
+  var b=ev.target.closest("button[data-lang]");if(b)setLang(b.getAttribute("data-lang"));
+});
+</script>
+</body>
+</html>

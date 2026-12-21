@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Flower Field — Lorem Journal</title>
+<meta name="description" content="A field of hidden flowers, every Sunday.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Libre+Franklin:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fdfcf9;--text:#14120f;--dim:#6f6a61;--border:#d8d3c8;--accent:#b42318;--cell:#f3efe4;--cell-hover:#eae2cf;--open:#fdfcf9}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Newsreader",Georgia,"Times New Roman",serif}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.35;z-index:50;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E")}
+main{max-width:760px;margin:0 auto;padding:0 16px 56px}
+header.masthead{border-top:4px double var(--text);border-bottom:4px double var(--text);margin-top:16px;padding:10px 0;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 16px;direction:ltr}
+.masthead .name{display:flex;align-items:center;gap:10px;font-family:"Libre Franklin",Arial,sans-serif;font-size:13px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;margin:0}
+.diamond{display:inline-block;width:10px;height:10px;transform:rotate(45deg);background:var(--accent);flex:none}
+.masthead .date{font-size:14px;color:var(--dim);margin:0}
+.title-row{margin-top:24px;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px}
+h1{font-size:40px;line-height:1.12;font-weight:600;margin:0}
+@media(min-width:640px){h1{font-size:52px}}
+.subtitle{font-size:18px;font-style:italic;color:var(--dim);margin:4px 0 0}
+.level-label{font-family:"Libre Franklin",Arial,sans-serif;font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);margin:0;text-align:end}
+.levels{display:flex;margin-top:6px}
+.levels button,.tool{border:1px solid var(--text);background:transparent;color:var(--text);padding:7px 13px;font-family:"Libre Franklin",Arial,sans-serif;font-size:13px;font-weight:600;cursor:pointer;border-radius:0;min-height:34px}
+.levels button+button{border-inline-start:0}
+.levels button[aria-pressed="true"],.tool[aria-pressed="true"]{background:var(--text);color:var(--bg)}
+.rule{border:0;border-top:1px solid var(--text);margin:20px 0 0}
+.status{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;justify-content:space-between;padding:12px 0;font-family:"Libre Franklin",Arial,sans-serif;font-size:13px}
+.status b{font-variant-numeric:tabular-nums}
+.status .msg{font-family:"Newsreader",Georgia,serif;font-size:17px;font-style:italic}
+.tools{display:flex;gap:8px;flex-wrap:wrap}
+.board-wrap{display:flex;justify-content:center;padding:6px 0 4px}
+.board{display:grid;gap:2px;background:var(--text);border:2px solid var(--text);padding:2px;width:min(100%,560px);touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.cell{aspect-ratio:1;border:0;padding:0;margin:0;background:var(--cell);color:var(--text);font-family:"Newsreader",Georgia,serif;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;line-height:1;position:relative;overflow:hidden}
+.cell:hover{background:var(--cell-hover)}
+.cell.open{background:var(--open);cursor:default}
+.cell.open:hover{background:var(--open)}
+.cell svg{width:92%;height:92%;display:block;pointer-events:none}
+.cell .bud{width:38%;height:48%;border-radius:50% 50% 50% 50%/62% 62% 38% 38%;background:#c42c48;pointer-events:none}
+.cell .stem{position:absolute;bottom:8%;width:2px;height:26%;background:#31572c;pointer-events:none}
+.n1{color:#31572c}.n2{color:#7a5c14}.n3{color:#b42318}.n4{color:#6d1e1d}.n5{color:#2e1a2e}.n6{color:#14532d}.n7{color:#14120f}.n8{color:#6f6a61}
+@keyframes bloom-in{0%{transform:scale(.18) rotate(-14deg);opacity:.25}60%{transform:scale(1.06) rotate(3deg);opacity:1}100%{transform:scale(1) rotate(0);opacity:1}}
+.cell.blooming svg{animation:bloom-in 1.5s ease-in-out both;animation-delay:var(--delay,0s)}
+@media(prefers-reduced-motion:reduce){.cell.blooming svg{animation:none}}
+.how{color:var(--dim);font-size:16px;line-height:1.55;margin:18px auto 0;max-width:560px;text-align:center}
+.lang-row{margin-top:30px;border-top:1px solid var(--border);padding-top:16px;text-align:center}
+.lang-label{font-family:"Libre Franklin",Arial,sans-serif;font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);margin:0 0 8px}
+.langs{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 14px}
+.langs button{background:none;border:0;padding:4px 2px;font-family:"Newsreader",Georgia,serif;font-size:17px;color:var(--dim);cursor:pointer}
+.langs button[aria-pressed="true"]{color:var(--accent);font-weight:600;text-decoration:underline;text-underline-offset:5px}
+footer{border-top:4px double var(--text);margin-top:28px;padding-top:12px;color:var(--dim);font-size:15px;text-align:center}
+[dir="rtl"] body,body.rtl{font-family:"Amiri","Newsreader",Georgia,serif}
+body.rtl h1,body.rtl .subtitle,body.rtl .how,body.rtl footer{font-family:"Amiri",Georgia,serif}
+</style>
+</head>
+<body>
+<main>
+<header class="masthead">
+<p class="name"><span class="diamond" aria-hidden="true"></span>Lorem Journal</p>
+<p class="date" id="date-line"></p>
+</header>
+<div class="title-row">
+<div>
+<h1 id="title"></h1>
+<p class="subtitle" id="subtitle"></p>
+</div>
+<div>
+<p class="level-label" id="level-label"></p>
+<div class="levels" id="levels" role="group"></div>
+</div>
+</div>
+<hr class="rule">
+<div class="status">
+<span id="counter"></span>
+<span class="msg" id="message" aria-live="polite"></span>
+<span id="timer"></span>
+</div>
+<div class="board-wrap"><div class="board" id="board" role="grid"></div></div>
+<div class="status">
+<div class="tools">
+<button type="button" class="tool" id="flag-mode" aria-pressed="false"></button>
+<button type="button" class="tool" id="restart"></button>
+</div>
+<span id="best"></span>
+</div>
+<p class="how" id="how"></p>
+<div class="lang-row">
+<p class="lang-label" id="lang-label"></p>
+<div class="langs" id="langs" role="group"></div>
+</div>
+<footer id="footer"></footer>
+</main>
+<script>
+"use strict";
+const LEVELS={
+ easy:{rows:9,cols:9,flowers:10},
+ medium:{rows:12,cols:12,flowers:24},
+ hard:{rows:15,cols:15,flowers:40}
+};
+const COPY={
+ en:{dir:"ltr",title:"The Flower Field",subtitle:"A field of hidden flowers, every Sunday.",
+  levelLabel:"Level",levels:{easy:"Easy",medium:"Medium",hard:"Hard"},
+  flowersLeft:n=>`Flowers remaining · <b>${n}</b>`,time:s=>`Time · <b>${s}</b>`,
+  best:s=>s?`Best · <b>${s}</b>`:"",flag:"Mark a bud",restart:"Same field again",
+  ready:"The field is waiting.",playing:"Walk gently.",
+  lost:"A flower was waiting there.",won:"The whole field has bloomed.",
+  how:"Tap a cell to step there. A number counts the flowers hidden around it. Long press, right-click, or Mark a bud to leave a bud where a flower is suspected. The first step is always safe.",
+  langLabel:"Language",footer:"One field every Sunday — the same field for everyone, all week.",
+  week:(d,n)=>`${d} · Week No. ${n}`,locale:"en-GB"},
+ fr:{dir:"ltr",title:"Le Champ de fleurs",subtitle:"Un champ de fleurs cachées, chaque dimanche.",
+  levelLabel:"Niveau",levels:{easy:"Facile",medium:"Moyen",hard:"Difficile"},
+  flowersLeft:n=>`Fleurs restantes · <b>${n}</b>`,time:s=>`Temps · <b>${s}</b>`,
+  best:s=>s?`Meilleur temps · <b>${s}</b>`:"",flag:"Marquer un bouton",restart:"Recommencer le champ",
+  ready:"Le champ attend.",playing:"Avancer doucement.",
+  lost:"Une fleur attendait là.",won:"Tout le champ a fleuri.",
+  how:"Toucher une case pour y poser le pied. Un chiffre compte les fleurs cachées autour. Appui long, clic droit, ou Marquer un bouton pour laisser un bouton là où une fleur est soupçonnée. Le premier pas est toujours sûr.",
+  langLabel:"Langue",footer:"Un champ chaque dimanche — le même champ pour tout le monde, toute la semaine.",
+  week:(d,n)=>`${d} · Semaine n° ${n}`,locale:"fr-FR"},
+ ar:{dir:"rtl",title:"حقل الزهور",subtitle:"حقل من الزهور المختبئة، كل أحد.",
+  levelLabel:"المستوى",levels:{easy:"سهل",medium:"متوسط",hard:"صعب"},
+  flowersLeft:n=>`الزهور الباقية · <b>${n}</b>`,time:s=>`الوقت · <b>${s}</b>`,
+  best:s=>s?`أفضل وقت · <b>${s}</b>`:"",flag:"وضع برعم",restart:"الحقل نفسه من جديد",
+  ready:"الحقل في الانتظار.",playing:"خطوات هادئة.",
+  lost:"كانت زهرة تنتظر هناك.",won:"أزهر الحقل كله.",
+  how:"لمس خلية للخطو إليها. الرقم يعدّ الزهور المختبئة حولها. ضغط مطوّل أو نقر أيمن أو وضع برعم لترك برعم حيث تُشتبه زهرة. الخطوة الأولى آمنة دائمًا.",
+  langLabel:"اللغة",footer:"حقل واحد كل أحد — الحقل نفسه للجميع، طوال الأسبوع.",
+  week:(d,n)=>`${d} · الأسبوع رقم ${n}`,locale:"ar-EG"},
+ es:{dir:"ltr",title:"El campo de flores",subtitle:"Un campo de flores escondidas, cada domingo.",
+  levelLabel:"Nivel",levels:{easy:"Fácil",medium:"Medio",hard:"Difícil"},
+  flowersLeft:n=>`Flores restantes · <b>${n}</b>`,time:s=>`Tiempo · <b>${s}</b>`,
+  best:s=>s?`Mejor tiempo · <b>${s}</b>`:"",flag:"Marcar un capullo",restart:"El mismo campo otra vez",
+  ready:"El campo espera.",playing:"Pasos con cuidado.",
+  lost:"Una flor esperaba allí.",won:"Todo el campo ha florecido.",
+  how:"Tocar una casilla para pisarla. Un número cuenta las flores escondidas alrededor. Pulsación larga, clic derecho, o Marcar un capullo para dejar un capullo donde se sospecha una flor. El primer paso siempre es seguro.",
+  langLabel:"Idioma",footer:"Un campo cada domingo — el mismo campo para todas las personas, toda la semana.",
+  week:(d,n)=>`${d} · Semana n.º ${n}`,locale:"es-ES"}
+};
+const LANGS=[["en","English"],["fr","Français"],["ar","العربية"],["es","Español"]];
+
+function mulberry32(seed){let a=seed>>>0;return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function weekSeed(date){
+ const d=new Date(Date.UTC(date.getFullYear(),date.getMonth(),date.getDate()));
+ const day=(d.getUTCDay()+6)%7; d.setUTCDate(d.getUTCDate()-day+3);
+ const firstThursday=new Date(Date.UTC(d.getUTCFullYear(),0,4));
+ const fday=(firstThursday.getUTCDay()+6)%7; firstThursday.setUTCDate(firstThursday.getUTCDate()-fday+3);
+ const week=1+Math.round((d-firstThursday)/(7*86400000));
+ return{seed:d.getUTCFullYear()*100+week,week,year:d.getUTCFullYear()};
+}
+function neighbours(rows,cols,r,c){
+ const out=[];
+ for(let dr=-1;dr<=1;dr++)for(let dc=-1;dc<=1;dc++){
+  if(!dr&&!dc)continue; const nr=r+dr,nc=c+dc;
+  if(nr>=0&&nr<rows&&nc>=0&&nc<cols)out.push([nr,nc]);
+ }
+ return out;
+}
+function makeBoard(levelKey,seed){
+ const{rows,cols,flowers}=LEVELS[levelKey];
+ const rng=mulberry32(seed*31+rows*7+flowers);
+ const idx=[...Array(rows*cols).keys()];
+ for(let i=idx.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[idx[i],idx[j]]=[idx[j],idx[i]]}
+ const flowerSet=new Set(idx.slice(0,flowers));
+ const cells=[];
+ for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){
+  const i=r*cols+c;
+  cells.push({r,c,flower:flowerSet.has(i),open:false,bud:false,count:0});
+ }
+ recount(cells,rows,cols);
+ return{rows,cols,flowerCount:flowers,cells};
+}
+function recount(cells,rows,cols){
+ for(const cell of cells){
+  cell.count=neighbours(rows,cols,cell.r,cell.c)
+   .filter(([r,c])=>cells[r*cols+c].flower).length;
+ }
+}
+function makeFirstStepSafe(board,r,c){
+ const{rows,cols,cells}=board;
+ const zone=new Set([[r,c],...neighbours(rows,cols,r,c)].map(([a,b])=>a*cols+b));
+ const rng=mulberry32(987654321+r*100+c);
+ for(const i of zone){
+  if(!cells[i].flower)continue;
+  cells[i].flower=false;
+  const spots=cells.filter(x=>!x.flower&&!zone.has(x.r*cols+x.c));
+  spots[Math.floor(rng()*spots.length)].flower=true;
+ }
+ recount(cells,rows,cols);
+}
+function reveal(board,r,c){
+ const{rows,cols,cells}=board;
+ const start=cells[r*cols+c];
+ if(start.open||start.bud)return[];
+ if(start.flower){start.open=true;return[start]}
+ const opened=[],stack=[start];
+ while(stack.length){
+  const cell=stack.pop();
+  if(cell.open||cell.bud||cell.flower)continue;
+  cell.open=true;opened.push(cell);
+  if(cell.count===0){
+   for(const[nr,nc]of neighbours(rows,cols,cell.r,cell.c)){
+    const n=cells[nr*cols+nc];
+    if(!n.open&&!n.bud&&!n.flower)stack.push(n);
+   }
+  }
+ }
+ return opened;
+}
+function isWon(board){return board.cells.every(x=>x.flower||x.open)}
+function budCount(board){return board.cells.filter(x=>x.bud).length}
+function flowerSVG(phase){
+ let petals="";
+ for(let a=0;a<5;a++){
+  const ang=phase+a*2*Math.PI/5;
+  const px=50+Math.cos(ang)*27,py=50+Math.sin(ang)*27;
+  petals+=`<ellipse cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" rx="21" ry="17" fill="rgb(232,84,140)"/>`;
+ }
+ let dots="";
+ for(let a=0;a<7;a++){
+  const ang=a*2*Math.PI/7;
+  dots+=`<circle cx="${(50+Math.cos(ang)*8).toFixed(1)}" cy="${(50+Math.sin(ang)*8).toFixed(1)}" r="2.6" fill="rgb(120,60,40)"/>`;
+ }
+ return `<svg viewBox="0 0 100 100" aria-hidden="true">${petals}<circle cx="50" cy="50" r="13" fill="rgb(250,214,120)"/>${dots}</svg>`;
+}
+function fmtTime(sec){const m=Math.floor(sec/60),s=sec%60;return m?`${m}:${String(s).padStart(2,"0")}`:`${s}s`}
+
+if(typeof document!=="undefined"){
+ const $=id=>document.getElementById(id);
+ let lang=localStorage.getItem("flowerfield-lang")||"en";
+ if(!COPY[lang])lang="en";
+ let level=localStorage.getItem("flowerfield-level")||"easy";
+ if(!LEVELS[level])level="easy";
+ const{seed,week}=weekSeed(new Date());
+ let board,started=false,over=false,flagMode=false,seconds=0,timerId=null,hitCell=null;
+
+ function bestKey(){return`flowerfield-best-${level}`}
+ function renderCopy(){
+  const t=COPY[lang];
+  document.documentElement.lang=lang;
+  document.documentElement.dir=t.dir;
+  document.body.classList.toggle("rtl",t.dir==="rtl");
+  $("title").textContent=t.title;
+  $("subtitle").textContent=t.subtitle;
+  $("level-label").textContent=t.levelLabel;
+  $("flag-mode").textContent=t.flag;
+  $("restart").textContent=t.restart;
+  $("how").textContent=t.how;
+  $("lang-label").textContent=t.langLabel;
+  $("footer").textContent=t.footer;
+  const dateStr=new Date().toLocaleDateString(t.locale,{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+  $("date-line").textContent=t.week(dateStr,String(week).padStart(3,"0"));
+  const lv=$("levels");lv.innerHTML="";
+  for(const key of Object.keys(LEVELS)){
+   const b=document.createElement("button");b.type="button";b.textContent=t.levels[key];
+   b.setAttribute("aria-pressed",String(key===level));
+   b.onclick=()=>{level=key;localStorage.setItem("flowerfield-level",key);newGame();};
+   lv.appendChild(b);
+  }
+  const lg=$("langs");lg.innerHTML="";
+  for(const[code,name]of LANGS){
+   const b=document.createElement("button");b.type="button";b.textContent=name;
+   b.setAttribute("aria-pressed",String(code===lang));
+   b.onclick=()=>{lang=code;localStorage.setItem("flowerfield-lang",code);renderCopy();renderStatus();};
+   lg.appendChild(b);
+  }
+ }
+ function renderStatus(){
+  const t=COPY[lang];
+  $("counter").innerHTML=t.flowersLeft(board.flowerCount-budCount(board));
+  $("timer").innerHTML=t.time(fmtTime(seconds));
+  const best=Number(localStorage.getItem(bestKey())||0);
+  $("best").innerHTML=t.best(best?fmtTime(best):"");
+  $("message").textContent=over?(hitCell?t.lost:t.won):(started?t.playing:t.ready);
+ }
+ function renderBoard(){
+  const el=$("board");
+  el.style.gridTemplateColumns=`repeat(${board.cols},1fr)`;
+  el.style.fontSize=board.cols<=9?"22px":board.cols<=12?"18px":"15px";
+  el.innerHTML="";
+  for(const cell of board.cells){
+   const b=document.createElement("button");
+   b.type="button";b.className="cell";b.dataset.r=cell.r;b.dataset.c=cell.c;
+   b.setAttribute("role","gridcell");
+   if(cell.open&&cell.flower){
+    b.classList.add("open","blooming");
+    const base=hitCell||{r:board.rows-1,c:0};
+    const dist=Math.abs(cell.r-base.r)+Math.abs(cell.c-base.c);
+    b.style.setProperty("--delay",(dist*0.07)+"s");
+    b.innerHTML=flowerSVG((cell.r*7+cell.c*13)%6.28);
+   }else if(cell.open){
+    b.classList.add("open");
+    if(cell.count>0){b.textContent=cell.count;b.classList.add("n"+cell.count);}
+   }else if(cell.bud){
+    b.innerHTML='<span class="bud"></span><span class="stem"></span>';
+   }
+   el.appendChild(b);
+  }
+ }
+ function stopTimer(){if(timerId){clearInterval(timerId);timerId=null;}}
+ function startTimer(){
+  stopTimer();
+  timerId=setInterval(()=>{seconds++;renderStatus();},1000);
+ }
+ function endGame(hit){
+  over=true;hitCell=hit;stopTimer();
+  for(const cell of board.cells)if(cell.flower){cell.open=true;cell.bud=false;}
+  if(!hit){
+   const best=Number(localStorage.getItem(bestKey())||0);
+   if(!best||seconds<best)localStorage.setItem(bestKey(),String(seconds));
+  }
+  renderBoard();renderStatus();
+ }
+ function step(r,c){
+  if(over)return;
+  const cell=board.cells[r*board.cols+c];
+  if(cell.open)return;
+  if(flagMode){toggleBud(r,c);return;}
+  if(cell.bud)return;
+  if(!started){makeFirstStepSafe(board,r,c);started=true;startTimer();}
+  if(cell.flower){endGame(cell);return;}
+  reveal(board,r,c);
+  renderBoard();
+  if(isWon(board))endGame(null);else renderStatus();
+ }
+ function toggleBud(r,c){
+  if(over)return;
+  const cell=board.cells[r*board.cols+c];
+  if(cell.open)return;
+  cell.bud=!cell.bud;
+  renderBoard();renderStatus();
+ }
+ function newGame(){
+  board=makeBoard(level,seed);
+  started=false;over=false;hitCell=null;seconds=0;stopTimer();
+  renderCopy();renderBoard();renderStatus();
+ }
+ let pressTimer=null,longPressed=false;
+ const boardEl=$("board");
+ boardEl.addEventListener("pointerdown",e=>{
+  const b=e.target.closest(".cell");if(!b)return;
+  longPressed=false;
+  pressTimer=setTimeout(()=>{longPressed=true;toggleBud(+b.dataset.r,+b.dataset.c);},450);
+ });
+ boardEl.addEventListener("pointerup",e=>{
+  clearTimeout(pressTimer);
+  const b=e.target.closest(".cell");if(!b||longPressed)return;
+  if(e.button===2)return;
+  step(+b.dataset.r,+b.dataset.c);
+ });
+ boardEl.addEventListener("pointerleave",()=>clearTimeout(pressTimer));
+ boardEl.addEventListener("contextmenu",e=>{
+  e.preventDefault();
+  const b=e.target.closest(".cell");if(!b)return;
+  toggleBud(+b.dataset.r,+b.dataset.c);
+ });
+ $("flag-mode").onclick=()=>{
+  flagMode=!flagMode;
+  $("flag-mode").setAttribute("aria-pressed",String(flagMode));
+ };
+ $("restart").onclick=newGame;
+ newGame();
+}
+if(typeof module!=="undefined"&&module.exports){
+ module.exports={LEVELS,makeBoard,makeFirstStepSafe,reveal,isWon,budCount,weekSeed,neighbours};
+}
+</script>
+</body>
+</html>
