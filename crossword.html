@@ -62,6 +62,13 @@ h1{font-size:36px;line-height:1.15;font-weight:600;margin:0}
 .cell .letter{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:clamp(16px,4.4vw,27px);line-height:1}
 .cell.wrong .letter,.cell.revealed .letter{color:var(--accent)}
 .cell .lock{position:absolute;right:3px;bottom:3px;width:4px;height:4px;transform:rotate(45deg);background:var(--accent)}
+/* Éclosion bloom wave: the reference flower (serie.py) on every
+   letter cell, fully contained in its cell. Filled shapes only. */
+.bloom-overlay{position:absolute;inset:0;pointer-events:none;z-index:5}
+.bloom-flower{position:absolute;overflow:hidden;opacity:0}
+.bloom-flower svg{display:block;width:92%;height:92%;margin:4%;overflow:hidden}
+.bloom-overlay.settled .bloom-flower{opacity:.55;transform:translate(30%,30%) scale(.34)}
+.replay-bloom{margin-top:6px;font-size:13px;font-weight:600;color:var(--accent);background:none;border:0;padding:2px 4px;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
 #kbd{position:absolute;border:0;background:transparent;padding:0;color:transparent;caret-color:var(--accent);outline:none;font-size:16px;min-height:0}
 #kbd::selection{background:transparent}
 .progress{margin-top:16px}
@@ -125,6 +132,7 @@ footer p{font-size:14px;font-style:italic;color:var(--dim);margin:0}
   <div class="solved-banner" id="solved-banner" role="status" hidden>
     <p class="big font-news">Grid complete — well done.</p>
     <p class="small font-news" id="solved-note"></p>
+    <button type="button" class="replay-bloom font-franklin" id="replay-bloom">Replay the bloom</button>
   </div>
 
   <div class="layout">
@@ -139,6 +147,7 @@ footer p{font-size:14px;font-style:italic;color:var(--dim);margin:0}
 
       <div class="grid-wrap">
         <div class="grid" id="grid" role="grid" aria-label="Crossword grid"></div>
+        <div class="bloom-overlay" id="bloom-overlay" aria-hidden="true"></div>
         <input id="kbd" aria-label="Letter entry for the grid" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" enterkeyhint="next">
       </div>
 
@@ -239,6 +248,8 @@ const grid = () => week().grids[levelIndex];
 let model = null, progress = null;
 let selection = { r: 0, c: 0, dir: "A" };
 let confirmKind = null;
+let prevSolved = null; // null until the opened grid has rendered once
+let bloomTimer = null;
 
 function currentEntry() {
   const slot = model.byCell.get(key(selection.r, selection.c));
@@ -255,12 +266,169 @@ function filledCount() {
   return Object.keys(progress.letters).filter(k => model.solution.has(k)).length;
 }
 
+/* --- Éclosion bloom wave -------------------------------------------
+   The reference flower of serie.py, reproduced faithfully: five
+   elliptical petals rgb(232,84,140), a vertical-oval bud
+   rgb(196,44,72) before opening, gold centre rgb(250,214,120)
+   ringed with brown dots rgb(120,60,40). Petals start near the
+   centre, small and bud-coloured, then move outward and grow with
+   a smoothstep opening; each flower keeps its own phase rotation.
+   One flower on EVERY letter cell, none on black cells, each fully
+   contained in its cell (92% of the cell, clipped). Fires only on
+   the transition to a correctly solved grid; a solved grid
+   revisited shows settled flowers, never the full wave. */
+const BLOOM_R = 35; // flower radius in a 100-unit cell box; max petal
+                    // extent is 1.40*R = 49 <= 46%..50% of the cell
+function bloomDecision(prev, solved) {
+  if (prev === null) return solved ? "settled" : "none";
+  if (!prev && solved) return "wave";
+  return solved ? "keep" : "clear";
+}
+function bloomDelay(level, r, c) {
+  // Wave direction as dosage: Easy left to right, Medium bottom to
+  // top, Hard diagonally from bottom-left to top-right.
+  let t;
+  if (level === "Easy") t = c / (SIZE - 1);
+  else if (level === "Hard") t = (c + (SIZE - 1 - r)) / (2 * (SIZE - 1));
+  else t = (SIZE - 1 - r) / (SIZE - 1);
+  return t * 1.0; // seconds of spread; + ~3s of bloom/settle = ~4s
+}
+function bloomSpots() {
+  // Every letter cell, without exception; never a black cell.
+  const spots = [];
+  for (let r = 0; r < SIZE; r++) for (let c = 0; c < SIZE; c++)
+    if (model.solution.has(key(r, c))) spots.push([r, c]);
+  return spots;
+}
+function bloomPhase(r, c) {
+  // Deterministic per-flower phase rotation, as in the reels.
+  let h = (r * 31 + c * 17 + 7) % 628;
+  return h / 100;
+}
+function flowerSvg() {
+  let petals = "";
+  for (let i = 0; i < 5; i++) petals += '<ellipse class="petal" fill="rgb(196,44,72)"/>';
+  let dots = "";
+  for (let i = 0; i < 7; i++) dots += '<circle class="dot" fill="rgb(120,60,40)"/>';
+  return '<svg viewBox="0 0 100 100" aria-hidden="true">'
+    + '<ellipse class="bud" cx="50" cy="50" fill="rgb(196,44,72)"/>'
+    + petals
+    + '<circle class="centre" cx="50" cy="50" fill="rgb(250,214,120)"/>'
+    + dots + '</svg>';
+}
+function drawFlower(f, open) {
+  // open: 0 = bud, 1 = fully open. Geometry copied from serie.py:
+  // petal distance R*0.62*open, petal radius R*(0.28+0.5*open),
+  // ellipse ry = 0.82*rx, bud-coloured until open > 0.15, centre
+  // radius R*(0.30*open+0.052), dots at 0.7 of the centre radius.
+  const R = BLOOM_R, bud = f.el.querySelector(".bud");
+  if (open <= 0) {
+    bud.setAttribute("rx", (R * 0.276).toFixed(2));
+    bud.setAttribute("ry", (R * 0.345).toFixed(2));
+    bud.style.display = "";
+  } else bud.style.display = "none";
+  const dist = R * 0.62 * open, pr = R * (0.28 + 0.5 * open);
+  const col = open > 0.15 ? "rgb(232,84,140)" : "rgb(196,44,72)";
+  f.petals.forEach((p, i) => {
+    const ang = f.phase + i * 2 * Math.PI / 5;
+    p.setAttribute("cx", (50 + Math.cos(ang) * dist).toFixed(2));
+    p.setAttribute("cy", (50 + Math.sin(ang) * dist).toFixed(2));
+    p.setAttribute("rx", pr.toFixed(2));
+    p.setAttribute("ry", (pr * 0.82).toFixed(2));
+    p.setAttribute("fill", col);
+    p.style.display = open <= 0 ? "none" : "";
+  });
+  const cr = R * (0.30 * open + 0.052);
+  const centre = f.el.querySelector(".centre");
+  centre.setAttribute("r", cr.toFixed(2));
+  centre.style.display = open <= 0 ? "none" : "";
+  f.dots.forEach((d, i) => {
+    const ang = i * 2 * Math.PI / 7;
+    d.setAttribute("cx", (50 + Math.cos(ang) * cr * 0.7).toFixed(2));
+    d.setAttribute("cy", (50 + Math.sin(ang) * cr * 0.7).toFixed(2));
+    d.setAttribute("r", (R * 0.052).toFixed(2));
+    d.style.display = open <= 0 ? "none" : "";
+  });
+}
+function buildBloom() {
+  const overlay = $("bloom-overlay");
+  overlay.innerHTML = "";
+  const level = grid().level;
+  const cellPct = 100 / SIZE;
+  const flowers = bloomSpots()
+    .map(([r, c]) => ({ r, c, delay: bloomDelay(level, r, c), phase: bloomPhase(r, c) }))
+    .sort((a, b) => a.delay - b.delay);
+  flowers.forEach(f => {
+    const el = document.createElement("div");
+    el.className = "bloom-flower";
+    el.style.left = (f.c * cellPct) + "%";
+    el.style.top = (f.r * cellPct) + "%";
+    el.style.width = cellPct + "%";
+    el.style.height = cellPct + "%";
+    el.innerHTML = flowerSvg();
+    overlay.appendChild(el);
+    f.el = el;
+    f.petals = [...el.querySelectorAll(".petal")];
+    f.dots = [...el.querySelectorAll(".dot")];
+    drawFlower(f, 0);
+  });
+  return { overlay, flowers };
+}
+let bloomRaf = null;
+function stopBloomAnim() {
+  if (bloomTimer) { clearTimeout(bloomTimer); bloomTimer = null; }
+  if (bloomRaf) { cancelAnimationFrame(bloomRaf); bloomRaf = null; }
+}
+function smoothstep(t) { t = Math.max(0, Math.min(1, t)); return 3 * t * t - 2 * t * t * t; }
+function playBloom() {
+  stopBloomAnim();
+  const { overlay, flowers } = buildBloom();
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduced) { settleFlowers(overlay, flowers); return; }
+  overlay.className = "bloom-overlay waving";
+  const start = performance.now();
+  const frame = now => {
+    const t = (now - start) / 1000;
+    let done = true;
+    for (const f of flowers) {
+      const local = t - f.delay;
+      if (local < 3.0) done = false;
+      const open = smoothstep(local / 1.9);
+      drawFlower(f, open);
+      // Settle: shrink toward the cell corner and pale, so the
+      // solved letters are readable again.
+      const s = smoothstep((local - 2.2) / 0.8);
+      f.el.style.opacity = local < 0 ? "0" : String(1 - 0.45 * s);
+      f.el.style.transform = "translate(" + (30 * s) + "%," + (30 * s) + "%) scale(" + (1 - 0.66 * s) + ")";
+    }
+    if (!done) bloomRaf = requestAnimationFrame(frame);
+    else { bloomRaf = null; overlay.className = "bloom-overlay settled"; }
+  };
+  bloomRaf = requestAnimationFrame(frame);
+}
+function settleFlowers(overlay, flowers) {
+  flowers.forEach(f => { drawFlower(f, 1); f.el.style.opacity = ""; f.el.style.transform = ""; });
+  overlay.className = "bloom-overlay settled";
+}
+function settleBloom() {
+  stopBloomAnim();
+  const { overlay, flowers } = buildBloom();
+  settleFlowers(overlay, flowers);
+}
+function clearBloom() {
+  stopBloomAnim();
+  const overlay = $("bloom-overlay");
+  overlay.className = "bloom-overlay";
+  overlay.innerHTML = "";
+}
+
 function openGrid() {
   model = buildModel(grid());
   progress = loadProgress(week(), grid().level);
   const first = model.across[0] || model.entries[0];
   selection = { r: first.cells[0][0], c: first.cells[0][1], dir: first.word.dir };
   confirmKind = null;
+  prevSolved = null; // opening a grid never replays the wave
   render();
 }
 
@@ -330,6 +498,12 @@ function render() {
       ? "Completed with " + rev + (rev === 1 ? " revealed letter." : " revealed letters.")
       : "Without a single revealed letter.";
   }
+  const bloom = bloomDecision(prevSolved, solved);
+  if (bloom === "wave") playBloom();
+  else if (bloom === "settled") settleBloom();
+  else if (bloom === "clear" || bloom === "none") clearBloom();
+  // "keep": leave the overlay exactly as it is, mid-wave or settled.
+  prevSolved = solved;
 
   renderClues($("clues-across"), model.across, entry);
   renderClues($("clues-down"), model.down, entry);
@@ -485,6 +659,7 @@ $("confirm-yes").onclick = () => {
   else { progress = { letters: {}, locked: new Set(), revealed: new Set(), wrong: new Set() };
          confirmKind = null; notice(""); render(); focusKbd(); }
 };
+$("replay-bloom").onclick = () => playBloom();
 $("prev-clue").onclick = () => nextIncomplete(-1);
 $("next-clue").onclick = () => nextIncomplete(1);
 $("back-latest").onclick = () => { weekIndex = latestIndex; openGrid(); window.scrollTo({ top: 0, behavior: "smooth" }); };
