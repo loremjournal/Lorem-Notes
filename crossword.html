@@ -35,8 +35,15 @@ h1{font-size:36px;line-height:1.15;font-weight:600;margin:0}
 .levels button[aria-pressed="true"]{background:var(--text);color:var(--bg)}
 .levels button:not([aria-pressed="true"]):hover{background:#efece4}
 .level-note{font-size:12px;color:var(--dim);margin:4px 0 0}
-.archive-note{font-size:16px;font-style:italic;margin:16px 0 0}
-.archive-note button{font-size:14px;font-weight:600;color:var(--accent);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+.lang-box{margin-top:14px}
+.lang-box.below-clues{margin-top:28px;border-top:1px solid var(--border);padding-top:16px}
+.lang-label{font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);margin:0}
+.langs{display:flex;margin-top:6px}
+.level-box .langs{justify-content:flex-end}
+.langs button{border:1px solid var(--text);background:transparent;color:var(--text);padding:6px 12px;font-size:13px;font-weight:600;cursor:pointer;border-radius:0;min-height:32px}
+.langs button+button{margin-left:-1px}
+.langs button[aria-pressed="true"]{background:var(--text);color:var(--bg)}
+.langs button:not([aria-pressed="true"]):hover{background:#efece4}
 .solved-banner{margin-top:20px;border-top:2px solid var(--accent);border-bottom:2px solid var(--accent);padding:12px 0;text-align:center}
 .solved-banner .big{font-size:24px;font-weight:600;margin:0}
 .solved-banner .small{font-style:italic;color:var(--dim);margin:2px 0 0}
@@ -93,14 +100,17 @@ aside.clues{min-width:0;flex:1}
 .clue-cols .t{font-size:15px;line-height:1.35}
 .clue-cols .t .len{color:var(--dim)}
 .clue-cols li.done .t{color:var(--accent);text-decoration:line-through;text-decoration-thickness:1px}
-section.archive{margin-top:56px;border-top:2px solid var(--text);padding-top:20px}
-section.archive h2{font-size:24px;font-weight:600;margin:0}
-section.archive .empty{font-size:16px;font-style:italic;color:var(--dim);margin:8px 0 0}
-section.archive ul{list-style:none;margin:12px 0 0;padding:0}
-section.archive li{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 16px;padding:12px 0;border-bottom:1px solid var(--border)}
-section.archive .wtitle{font-size:18px;line-height:1.35;margin:0}
-section.archive .wmeta{font-size:12px;letter-spacing:.02em;color:var(--dim);margin-left:8px}
-section.archive .wsub{font-size:13px;color:var(--dim);margin:2px 0 0}
+section.answers{margin-top:56px;border-top:2px solid var(--text);padding-top:20px}
+section.answers h2{font-size:24px;font-weight:600;margin:0}
+section.answers .answers-note{font-size:16px;font-style:italic;color:var(--dim);margin:8px 0 0;max-width:640px}
+.answers-grids{display:grid;grid-template-columns:1fr;gap:28px;margin-top:20px}
+@media(min-width:820px){.answers-grids{grid-template-columns:repeat(3,1fr)}}
+.answer-figure{margin:0}
+.answer-figure figcaption{font-size:13px;font-weight:600;letter-spacing:.02em;margin:0 0 8px}
+.answer-figure figcaption .atitle{font-weight:400;font-style:italic;color:var(--dim)}
+.mini-grid{display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:1px;border:2px solid var(--text);background:#8a857a;max-width:340px}
+.mini-cell{aspect-ratio:1;background:var(--bg);display:flex;align-items:center;justify-content:center;font-size:clamp(8px,1.6vw,13px);font-weight:600;line-height:1}
+.mini-cell.block{background:var(--text)}
 footer{border-top:4px double var(--text);margin-top:48px;padding-top:12px}
 footer p{font-size:14px;font-style:italic;color:var(--dim);margin:0}
 </style>
@@ -115,22 +125,21 @@ footer p{font-size:14px;font-style:italic;color:var(--dim);margin:0}
   <div class="title-row">
     <div>
       <h1 class="font-news" id="grid-title"></h1>
-      <p class="subtitle font-news">Tap a cell and write.</p>
+      <p class="subtitle font-news" id="subtitle">Tap a cell and write.</p>
     </div>
     <div class="level-box font-franklin">
-      <p class="level-label">This week&rsquo;s grids</p>
+      <p class="level-label" id="level-label">This week&rsquo;s grids</p>
       <div class="levels" role="group" aria-label="This week&rsquo;s grids" id="levels"></div>
       <p class="level-note" id="level-note"></p>
+      <div class="lang-box">
+        <p class="lang-label" id="lang-label-top">Language</p>
+        <div class="langs" role="group" aria-label="Language" id="langs-top"></div>
+      </div>
     </div>
   </div>
 
-  <p class="archive-note font-news" id="archive-note" hidden>
-    An archive week is on the page.
-    <button type="button" class="font-franklin" id="back-latest">Back to the latest week</button>
-  </p>
-
   <div class="solved-banner" id="solved-banner" role="status" hidden>
-    <p class="big font-news">Grid complete — well done.</p>
+    <p class="big font-news" id="solved-big">Grid complete — well done.</p>
     <p class="small font-news" id="solved-note"></p>
     <button type="button" class="replay-bloom font-franklin" id="replay-bloom">Replay the bloom</button>
   </div>
@@ -175,29 +184,127 @@ footer p{font-size:14px;font-style:italic;color:var(--dim);margin:0}
 
     <aside class="clues">
       <div class="clue-cols">
-        <div><h3 class="font-franklin">Across</h3><ol id="clues-across"></ol></div>
-        <div><h3 class="font-franklin">Down</h3><ol id="clues-down"></ol></div>
+        <div><h3 class="font-franklin" id="clues-across-heading">Across</h3><ol id="clues-across"></ol></div>
+        <div><h3 class="font-franklin" id="clues-down-heading">Down</h3><ol id="clues-down"></ol></div>
+      </div>
+      <div class="lang-box below-clues font-franklin">
+        <p class="lang-label" id="lang-label">Language</p>
+        <div class="langs" role="group" aria-label="Language" id="langs"></div>
       </div>
     </aside>
   </div>
 
-  <section class="archive">
-    <h2 class="font-news">Archive</h2>
-    <div id="archive-body"></div>
+  <section class="answers" aria-label="Answers to last week's grids">
+    <h2 class="font-news" id="answers-heading">Answers</h2>
+    <div id="answers-body"></div>
   </section>
 
   <footer>
-    <p class="font-news">Three new grids every Sunday morning, Algiers time — poetry, flowers, manuscripts, old illustrators, and everyday life between the cells. Progress is kept on this device.</p>
+    <p class="font-news" id="footer-text">Three new grids every Sunday morning, Algiers time — poetry, flowers, manuscripts, old illustrators, and everyday life between the cells. Progress is kept on this device.</p>
   </footer>
 </main>
 
 <script>
 "use strict";
-const WEEKS = [{"week": 1, "date": "2026-12-27", "dateLabel": "Sunday, 27 December 2026", "grids": [{"level": "Easy", "title": "First Light in the Garden", "words": [{"answer": "POETRY", "row": 7, "col": 4, "dir": "A", "clue": "Writing in verse"}, {"answer": "GARDEN", "row": 3, "col": 6, "dir": "D", "clue": "A room without a roof, furnished with seasons"}, {"answer": "FLOWER", "row": 5, "col": 1, "dir": "A", "clue": "It opens in the garden without a sound"}, {"answer": "LETTER", "row": 5, "col": 2, "dir": "D", "clue": "A page that travels to find its reader"}, {"answer": "PAPER", "row": 7, "col": 4, "dir": "D", "clue": "White sheets that remember every fold"}, {"answer": "VERSE", "row": 10, "col": 0, "dir": "A", "clue": "A line of a poem"}, {"answer": "LEAF", "row": 2, "col": 1, "dir": "D", "clue": "Green part of a plant, or of a book"}, {"answer": "PAGE", "row": 3, "col": 4, "dir": "A", "clue": "One side of a leaf in a book"}, {"answer": "ROOT", "row": 11, "col": 4, "dir": "A", "clue": "The part of a plant under the ground"}, {"answer": "MOON", "row": 10, "col": 6, "dir": "D", "clue": "It lights the night sky"}, {"answer": "MOUNTAIN", "row": 13, "col": 3, "dir": "A", "clue": "High ground that keeps its snow longest"}, {"answer": "JOURNAL", "row": 4, "col": 8, "dir": "D", "clue": "Pages where days are kept in order"}, {"answer": "ORCHARD", "row": 5, "col": 8, "dir": "A", "clue": "A garden kept for fruit trees"}]}, {"level": "Medium", "title": "Twelve Feet in the Garden", "words": [{"answer": "ALEXANDRINE", "row": 7, "col": 2, "dir": "A", "clue": "Twelve syllables, and a caesura to breathe in"}, {"answer": "CALLIGRAPHY", "row": 4, "col": 3, "dir": "D", "clue": "Writing drawn as much as written"}, {"answer": "ILLUSTRATOR", "row": 0, "col": 6, "dir": "D", "clue": "Gives a face to other people's stories"}, {"answer": "MANUSCRIPT", "row": 5, "col": 11, "dir": "D", "clue": "Written by hand, before print"}, {"answer": "ENGRAVING", "row": 12, "col": 5, "dir": "A", "clue": "An image born from an incised plate"}, {"answer": "LIBRARY", "row": 2, "col": 9, "dir": "D", "clue": "A house where books sleep standing up"}, {"answer": "BINDING", "row": 3, "col": 8, "dir": "A", "clue": "It holds the pages together without smothering them"}, {"answer": "LETTER", "row": 14, "col": 8, "dir": "A", "clue": "It travels farther than the hand that wrote it"}, {"answer": "MARGIN", "row": 0, "col": 2, "dir": "A", "clue": "Where a reader answers in pencil"}, {"answer": "GARDEN", "row": 3, "col": 14, "dir": "D", "clue": "Tended in spring, read in summer"}, {"answer": "PETAL", "row": 11, "col": 0, "dir": "A", "clue": "One of the tender pages of a flower"}, {"answer": "RHYME", "row": 14, "col": 1, "dir": "A", "clue": "Two endings that recognise each other"}, {"answer": "PAPER", "row": 8, "col": 1, "dir": "D", "clue": "It remembers every fold"}, {"answer": "QUILL", "row": 2, "col": 2, "dir": "A", "clue": "It wrote before it flew \u2014 or the other way round"}, {"answer": "ROSE", "row": 9, "col": 5, "dir": "A", "clue": "It pricks those who pick it too quickly"}]}, {"level": "Hard", "title": "The Margin Answers Back", "words": [{"answer": "ILLUMINATION", "row": 7, "col": 1, "dir": "A", "clue": "Gold laid into a manuscript page"}, {"answer": "HONEYSUCKLE", "row": 1, "col": 4, "dir": "D", "clue": "A climber that sweetens a wall in June"}, {"answer": "MINIATURIST", "row": 2, "col": 9, "dir": "D", "clue": "A painter whose world fits inside a letter"}, {"answer": "BIBLIOPHILE", "row": 10, "col": 1, "dir": "A", "clue": "A keeper of shelves, gladly outnumbered"}, {"answer": "NIGHTINGALE", "row": 3, "col": 4, "dir": "A", "clue": "The singer a rose is said to wait for"}, {"answer": "ALEXANDRINE", "row": 1, "col": 14, "dir": "D", "clue": "Twelve feet, counted in French verse"}, {"answer": "MAGNOLIA", "row": 1, "col": 6, "dir": "D", "clue": "A tree that flowers before its leaves"}, {"answer": "BESTIARY", "row": 12, "col": 6, "dir": "A", "clue": "A medieval book of beasts, real and otherwise"}, {"answer": "CAMELLIA", "row": 1, "col": 1, "dir": "D", "clue": "A winter flower with polished leaves"}, {"answer": "GARDEN", "row": 2, "col": 12, "dir": "D", "clue": "Ground that answers care with colour"}, {"answer": "WINDOW", "row": 9, "col": 2, "dir": "D", "clue": "A frame the weather looks through"}, {"answer": "FLOWER", "row": 13, "col": 0, "dir": "A", "clue": "It opens without making a sound"}, {"answer": "RHYME", "row": 1, "col": 3, "dir": "A", "clue": "Endings that find each other across lines"}, {"answer": "ELEGY", "row": 5, "col": 0, "dir": "A", "clue": "A poem that keeps company with loss"}, {"answer": "PETAL", "row": 9, "col": 11, "dir": "D", "clue": "A flower, one coloured page at a time"}]}]}];
+/* Rarity: the page carries the current week (playable) and the
+   previous week (answers only, small, not playable). Older weeks
+   are absent from the source — each grid lives two Sundays, one
+   to play and one to check, then it leaves the page. */
+const DATA = {"en": {"current": {"week": 1, "date": "2026-12-27", "dateLabel": "Sunday, 27 December 2026", "grids": [{"level": "Easy", "title": "First Light in the Garden", "words": [{"answer": "POETRY", "row": 7, "col": 4, "dir": "A", "clue": "Writing in verse"}, {"answer": "GARDEN", "row": 3, "col": 6, "dir": "D", "clue": "A room without a roof, furnished with seasons"}, {"answer": "FLOWER", "row": 5, "col": 1, "dir": "A", "clue": "It opens in the garden without a sound"}, {"answer": "LETTER", "row": 5, "col": 2, "dir": "D", "clue": "A page that travels to find its reader"}, {"answer": "PAPER", "row": 7, "col": 4, "dir": "D", "clue": "White sheets that remember every fold"}, {"answer": "VERSE", "row": 10, "col": 0, "dir": "A", "clue": "A line of a poem"}, {"answer": "LEAF", "row": 2, "col": 1, "dir": "D", "clue": "Green part of a plant, or of a book"}, {"answer": "PAGE", "row": 3, "col": 4, "dir": "A", "clue": "One side of a leaf in a book"}, {"answer": "ROOT", "row": 11, "col": 4, "dir": "A", "clue": "The part of a plant under the ground"}, {"answer": "MOON", "row": 10, "col": 6, "dir": "D", "clue": "It lights the night sky"}, {"answer": "MOUNTAIN", "row": 13, "col": 3, "dir": "A", "clue": "High ground that keeps its snow longest"}, {"answer": "JOURNAL", "row": 4, "col": 8, "dir": "D", "clue": "Pages where days are kept in order"}, {"answer": "ORCHARD", "row": 5, "col": 8, "dir": "A", "clue": "A garden kept for fruit trees"}]}, {"level": "Medium", "title": "Twelve Feet in the Garden", "words": [{"answer": "ALEXANDRINE", "row": 7, "col": 2, "dir": "A", "clue": "Twelve syllables, and a caesura to breathe in"}, {"answer": "CALLIGRAPHY", "row": 4, "col": 3, "dir": "D", "clue": "Writing drawn as much as written"}, {"answer": "ILLUSTRATOR", "row": 0, "col": 6, "dir": "D", "clue": "Gives a face to other people's stories"}, {"answer": "MANUSCRIPT", "row": 5, "col": 11, "dir": "D", "clue": "Written by hand, before print"}, {"answer": "ENGRAVING", "row": 12, "col": 5, "dir": "A", "clue": "An image born from an incised plate"}, {"answer": "LIBRARY", "row": 2, "col": 9, "dir": "D", "clue": "A house where books sleep standing up"}, {"answer": "BINDING", "row": 3, "col": 8, "dir": "A", "clue": "It holds the pages together without smothering them"}, {"answer": "LETTER", "row": 14, "col": 8, "dir": "A", "clue": "It travels farther than the hand that wrote it"}, {"answer": "MARGIN", "row": 0, "col": 2, "dir": "A", "clue": "Where a reader answers in pencil"}, {"answer": "GARDEN", "row": 3, "col": 14, "dir": "D", "clue": "Tended in spring, read in summer"}, {"answer": "PETAL", "row": 11, "col": 0, "dir": "A", "clue": "One of the tender pages of a flower"}, {"answer": "RHYME", "row": 14, "col": 1, "dir": "A", "clue": "Two endings that recognise each other"}, {"answer": "PAPER", "row": 8, "col": 1, "dir": "D", "clue": "It remembers every fold"}, {"answer": "QUILL", "row": 2, "col": 2, "dir": "A", "clue": "It wrote before it flew — or the other way round"}, {"answer": "ROSE", "row": 9, "col": 5, "dir": "A", "clue": "It pricks those who pick it too quickly"}]}, {"level": "Hard", "title": "The Margin Answers Back", "words": [{"answer": "ILLUMINATION", "row": 7, "col": 1, "dir": "A", "clue": "Gold laid into a manuscript page"}, {"answer": "HONEYSUCKLE", "row": 1, "col": 4, "dir": "D", "clue": "A climber that sweetens a wall in June"}, {"answer": "MINIATURIST", "row": 2, "col": 9, "dir": "D", "clue": "A painter whose world fits inside a letter"}, {"answer": "BIBLIOPHILE", "row": 10, "col": 1, "dir": "A", "clue": "A keeper of shelves, gladly outnumbered"}, {"answer": "NIGHTINGALE", "row": 3, "col": 4, "dir": "A", "clue": "The singer a rose is said to wait for"}, {"answer": "ALEXANDRINE", "row": 1, "col": 14, "dir": "D", "clue": "Twelve feet, counted in French verse"}, {"answer": "MAGNOLIA", "row": 1, "col": 6, "dir": "D", "clue": "A tree that flowers before its leaves"}, {"answer": "BESTIARY", "row": 12, "col": 6, "dir": "A", "clue": "A medieval book of beasts, real and otherwise"}, {"answer": "CAMELLIA", "row": 1, "col": 1, "dir": "D", "clue": "A winter flower with polished leaves"}, {"answer": "GARDEN", "row": 2, "col": 12, "dir": "D", "clue": "Ground that answers care with colour"}, {"answer": "WINDOW", "row": 9, "col": 2, "dir": "D", "clue": "A frame the weather looks through"}, {"answer": "FLOWER", "row": 13, "col": 0, "dir": "A", "clue": "It opens without making a sound"}, {"answer": "RHYME", "row": 1, "col": 3, "dir": "A", "clue": "Endings that find each other across lines"}, {"answer": "ELEGY", "row": 5, "col": 0, "dir": "A", "clue": "A poem that keeps company with loss"}, {"answer": "PETAL", "row": 9, "col": 11, "dir": "D", "clue": "A flower, one coloured page at a time"}]}]}, "previous": null}, "fr": {"current": {"week": 1, "date": "2026-12-27", "dateLabel": "dimanche 27 décembre 2026", "grids": [{"level": "Facile", "title": "Première lumière au jardin", "words": [{"answer": "MONTAGNE", "row": 7, "col": 3, "dir": "A", "clue": "Elle garde sa neige plus longtemps que les toits"}, {"answer": "FEUILLE", "row": 1, "col": 10, "dir": "D", "clue": "Verte sur la branche, blanche dans le livre"}, {"answer": "RIVIERE", "row": 2, "col": 6, "dir": "A", "clue": "Elle traverse le paysage sans jamais s’arrêter"}, {"answer": "PETALE", "row": 4, "col": 7, "dir": "D", "clue": "Une des pages tendres d’une fleur"}, {"answer": "ETOILE", "row": 9, "col": 2, "dir": "A", "clue": "Petite lumière accrochée à la nuit"}, {"answer": "RACINE", "row": 5, "col": 2, "dir": "A", "clue": "La part cachée qui nourrit la tige"}, {"answer": "FENETRE", "row": 8, "col": 2, "dir": "D", "clue": "Un cadre par où le temps regarde"}, {"answer": "PLUME", "row": 5, "col": 9, "dir": "A", "clue": "Elle a écrit avant de voler, ou l’inverse"}, {"answer": "CARNET", "row": 13, "col": 0, "dir": "A", "clue": "Des pages où les jours se rangent"}, {"answer": "LETTRE", "row": 4, "col": 13, "dir": "D", "clue": "Une page qui voyage vers son lecteur"}, {"answer": "VERGER", "row": 9, "col": 9, "dir": "A", "clue": "Un jardin confié aux arbres fruitiers"}, {"answer": "POESIE", "row": 11, "col": 0, "dir": "A", "clue": "Des mots accordés comme une musique"}, {"answer": "ROSIER", "row": 9, "col": 11, "dir": "D", "clue": "Il offre des roses et garde ses épines"}]}, {"level": "Moyen", "title": "Douze pieds dans le jardin", "words": [{"answer": "ILLUSTRATEUR", "row": 7, "col": 1, "dir": "A", "clue": "Il donne un visage aux histoires des autres"}, {"answer": "BIBLIOTHEQUE", "row": 1, "col": 9, "dir": "D", "clue": "Une maison où les livres dorment debout"}, {"answer": "CALLIGRAPHIE", "row": 3, "col": 1, "dir": "D", "clue": "Une écriture dessinée autant qu’écrite"}, {"answer": "ANTHOLOGIE", "row": 5, "col": 6, "dir": "D", "clue": "Plusieurs voix réunies entre deux couvertures"}, {"answer": "ALEXANDRIN", "row": 0, "col": 12, "dir": "D", "clue": "Douze pieds, et une césure pour respirer"}, {"answer": "MANUSCRIT", "row": 2, "col": 2, "dir": "A", "clue": "Écrit à la main, avant l’imprimerie"}, {"answer": "LANTERNE", "row": 7, "col": 3, "dir": "D", "clue": "Une petite maison portée pour une flamme"}, {"answer": "HERBIER", "row": 12, "col": 8, "dir": "A", "clue": "Un jardin aplati entre des feuilles"}, {"answer": "FENETRE", "row": 14, "col": 0, "dir": "A", "clue": "Le soir, elle encadre la lampe et la nuit"}, {"answer": "RELIURE", "row": 7, "col": 14, "dir": "D", "clue": "Elle tient les pages ensemble sans les étouffer"}, {"answer": "JARDIN", "row": 5, "col": 5, "dir": "A", "clue": "Pièce sans toit, meublée de saisons"}, {"answer": "SONNET", "row": 9, "col": 5, "dir": "A", "clue": "Quatorze vers, et un tournant vers la fin"}, {"answer": "MARGE", "row": 1, "col": 3, "dir": "D", "clue": "Là où un lecteur répond au crayon"}, {"answer": "RIME", "row": 11, "col": 12, "dir": "D", "clue": "Deux fins de vers qui se reconnaissent"}, {"answer": "ROSE", "row": 14, "col": 9, "dir": "A", "clue": "Elle pique les mains trop pressées"}]}, {"level": "Difficile", "title": "La marge répond", "words": [{"answer": "CHEVREFEUILLE", "row": 7, "col": 1, "dir": "A", "clue": "Une grimpante qui parfume un mur en juin"}, {"answer": "MINIATURISTE", "row": 1, "col": 9, "dir": "D", "clue": "Un peintre dont le monde tient dans une lettre"}, {"answer": "ANTIPHONAIRE", "row": 9, "col": 0, "dir": "A", "clue": "Grand livre de chant posé sur un lutrin"}, {"answer": "SCRIPTORIUM", "row": 2, "col": 1, "dir": "A", "clue": "Atelier où les livres naissaient à la main"}, {"answer": "ENLUMINURE", "row": 4, "col": 4, "dir": "A", "clue": "De l’or posé dans la page d’un manuscrit"}, {"answer": "LABYRINTHE", "row": 12, "col": 0, "dir": "A", "clue": "Un chemin qui se replie jusqu’à mériter son centre"}, {"answer": "EXLIBRIS", "row": 7, "col": 13, "dir": "D", "clue": "Étiquette imprimée qui revendique un livre"}, {"answer": "CAMELIA", "row": 8, "col": 0, "dir": "D", "clue": "Fleur d’hiver aux feuilles polies"}, {"answer": "SONNET", "row": 0, "col": 13, "dir": "D", "clue": "Quatorze vers en chambre close, un tournant pour fenêtre"}, {"answer": "ROSACE", "row": 0, "col": 1, "dir": "D", "clue": "Une rose de pierre et de verre au front d’une église"}, {"answer": "PETALE", "row": 0, "col": 6, "dir": "D", "clue": "La fleur, une page colorée à la fois"}, {"answer": "AUBADE", "row": 14, "col": 0, "dir": "A", "clue": "Chant de l’aube, avant la séparation"}, {"answer": "VELIN", "row": 6, "col": 3, "dir": "D", "clue": "Peau préparée qui portait les textes anciens"}, {"answer": "ELEGIE", "row": 9, "col": 11, "dir": "D", "clue": "Un poème qui tient compagnie à la perte"}, {"answer": "OGIVE", "row": 0, "col": 4, "dir": "D", "clue": "Arc en pointe qui élève la voûte"}]}]}, "previous": null}};
 const SIZE = 15;
-const latestIndex = WEEKS.length - 1;
-let weekIndex = latestIndex;
 let levelIndex = 1; // Medium first, like a middle path; every grid stays open.
+/* Bilingual page (2026-12-21): English and French weeks are fully
+   independent — own grids, own progress, own previous answers.
+   The switch sits below the clues, with an identical one near the
+   level selector. Default English; the choice is remembered. */
+let lang = "en";
+try {
+  const saved = localStorage.getItem("lorem-crossword-lang");
+  if (saved === "fr" || saved === "en") lang = saved;
+} catch (e) { /* private mode */ }
+const I18N = {
+  en: {
+    subtitle: "Tap a cell and write.",
+    levelLabel: "This week\u2019s grids",
+    language: "Language",
+    weekNo: n => "Week No. " + String(n).padStart(3, "0"),
+    thisGrid: level => "This grid: " + level.toLowerCase(),
+    solvedBig: "Grid complete \u2014 well done.",
+    solvedRevealed: n => "Completed with " + n + (n === 1 ? " revealed letter." : " revealed letters."),
+    solvedClean: "Without a single revealed letter.",
+    replay: "Replay the bloom",
+    across: "Across", down: "Down",
+    prevClue: "Previous unfinished clue", nextClue: "Next unfinished clue",
+    gridLabel: "Crossword grid", kbdLabel: "Letter entry for the grid",
+    progressLabel: "Progress in the grid",
+    tapCell: "Tap a cell.",
+    progress: (filled, total, solved) => filled + (filled === 1 ? " cell" : " cells")
+      + " filled of " + total + (solved ? " \u00b7 solved" : ""),
+    check: "Check", revealLetter: "Reveal letter", revealWord: "Reveal word",
+    revealGrid: "Reveal grid", clear: "Clear", keep: "No, keep",
+    confirmReveal: "Reveal the whole grid?",
+    confirmClear: "Clear the whole grid, locked letters included?",
+    yesReveal: "Yes, reveal", yesClear: "Yes, clear",
+    everyClue: "Every clue is complete.",
+    checkedClean: "Checked: every filled letter stands.",
+    checkedEmpty: "Nothing filled yet.",
+    checkedWrong: n => "Checked: " + n + (n === 1 ? " letter" : " letters")
+      + " marked in red, the rest locked in place.",
+    answersNext: "Answers, next Sunday",
+    answersNextNote: "Answers to this week\u2019s three grids appear here next Sunday \u2014 one week to check the words, then the page lets them go.",
+    answersLast: "Last week\u2019s answers",
+    answersNote: (weekLabel, dateLabel) => weekLabel + " \u00b7 " + dateLabel
+      + ". Each grid lives two Sundays: one to play, one to check. After this week, these answers leave the page.",
+    answersAria: "Answers to last week\u2019s grids",
+    solvedGridAria: (level, title) => "Solved " + level + " grid, " + title,
+    cellAria: (r, c, letter, locked) => "Row " + (r + 1) + ", column " + (c + 1)
+      + (letter ? ", letter " + letter : ", empty") + (locked ? ", locked" : ""),
+    clueAria: (n, clue, len) => "Clue " + n + ": " + clue + " (" + len + " letters)",
+    footer: "Three new grids every Sunday morning, Algiers time \u2014 poetry, flowers, manuscripts, old illustrators, and everyday life between the cells. Progress is kept on this device."
+  },
+  fr: {
+    subtitle: "Toucher une case, puis \u00e9crire.",
+    levelLabel: "Les grilles de la semaine",
+    language: "Langue",
+    weekNo: n => "Semaine n\u00b0 " + String(n).padStart(3, "0"),
+    thisGrid: level => "Cette grille : " + level.toLowerCase(),
+    solvedBig: "Grille termin\u00e9e \u2014 bravo.",
+    solvedRevealed: n => "Termin\u00e9e avec " + n + (n === 1 ? " lettre r\u00e9v\u00e9l\u00e9e." : " lettres r\u00e9v\u00e9l\u00e9es."),
+    solvedClean: "Sans une seule lettre r\u00e9v\u00e9l\u00e9e.",
+    replay: "Revoir l\u2019\u00e9closion",
+    across: "Horizontal", down: "Vertical",
+    prevClue: "D\u00e9finition inachev\u00e9e pr\u00e9c\u00e9dente",
+    nextClue: "D\u00e9finition inachev\u00e9e suivante",
+    gridLabel: "Grille de mots crois\u00e9s", kbdLabel: "Saisie des lettres de la grille",
+    progressLabel: "Progression dans la grille",
+    tapCell: "Toucher une case.",
+    progress: (filled, total, solved) => filled + (filled === 1 ? " case remplie" : " cases remplies")
+      + " sur " + total + (solved ? " \u00b7 r\u00e9solue" : ""),
+    check: "V\u00e9rifier", revealLetter: "R\u00e9v\u00e9ler la lettre",
+    revealWord: "R\u00e9v\u00e9ler le mot", revealGrid: "R\u00e9v\u00e9ler la grille",
+    clear: "Effacer", keep: "Non, garder",
+    confirmReveal: "R\u00e9v\u00e9ler toute la grille ?",
+    confirmClear: "Effacer toute la grille, lettres verrouill\u00e9es comprises ?",
+    yesReveal: "Oui, r\u00e9v\u00e9ler", yesClear: "Oui, effacer",
+    everyClue: "Toutes les d\u00e9finitions sont termin\u00e9es.",
+    checkedClean: "V\u00e9rifi\u00e9 : chaque lettre inscrite tient.",
+    checkedEmpty: "Rien n\u2019est encore inscrit.",
+    checkedWrong: n => "V\u00e9rifi\u00e9 : " + n + (n === 1 ? " lettre marqu\u00e9e" : " lettres marqu\u00e9es")
+      + " en rouge, le reste verrouill\u00e9 en place.",
+    answersNext: "R\u00e9ponses, dimanche prochain",
+    answersNextNote: "Les r\u00e9ponses des trois grilles de cette semaine para\u00eetront ici dimanche prochain \u2014 une semaine pour v\u00e9rifier les mots, puis la page les laisse partir.",
+    answersLast: "R\u00e9ponses de la semaine derni\u00e8re",
+    answersNote: (weekLabel, dateLabel) => weekLabel + " \u00b7 " + dateLabel
+      + ". Chaque grille vit deux dimanches : un pour jouer, un pour v\u00e9rifier. Apr\u00e8s cette semaine, ces r\u00e9ponses quittent la page.",
+    answersAria: "R\u00e9ponses des grilles de la semaine derni\u00e8re",
+    solvedGridAria: (level, title) => "Grille " + level.toLowerCase() + " r\u00e9solue, " + title,
+    cellAria: (r, c, letter, locked) => "Ligne " + (r + 1) + ", colonne " + (c + 1)
+      + (letter ? ", lettre " + letter : ", vide") + (locked ? ", verrouill\u00e9e" : ""),
+    clueAria: (n, clue, len) => "D\u00e9finition " + n + " : " + clue + " (" + len + " lettres)",
+    footer: "Trois nouvelles grilles chaque dimanche matin, heure d\u2019Alger \u2014 po\u00e9sie, fleurs, manuscrits, anciens illustrateurs, et la vie quotidienne entre les cases. La progression est gard\u00e9e sur cet appareil."
+  }
+};
+const t = () => I18N[lang];
 
 const $ = (id) => document.getElementById(id);
 const key = (r, c) => r + "," + c;
@@ -225,10 +332,17 @@ function buildModel(grid) {
            down: entries.filter(e => e.word.dir === "D") };
 }
 
-function storageKey(week, level) { return "lorem-crossword-" + week.date + "-" + level.toLowerCase(); }
-function loadProgress(week, level) {
+function storageKey(week, level, forLang) {
+  // English keeps its original key shape so saved progress survives;
+  // French progress lives under its own keys, fully independent.
+  const l = forLang || lang;
+  return l === "fr"
+    ? "lorem-crossword-fr-" + week.date + "-" + level.toLowerCase()
+    : "lorem-crossword-" + week.date + "-" + level.toLowerCase();
+}
+function loadProgress(week, level, forLang) {
   try {
-    const raw = localStorage.getItem(storageKey(week, level));
+    const raw = localStorage.getItem(storageKey(week, level, forLang));
     if (raw) { const p = JSON.parse(raw);
       return { letters: p.letters || {}, locked: new Set(p.locked || []),
                revealed: new Set(p.revealed || []), wrong: new Set(p.wrong || []) }; }
@@ -243,7 +357,8 @@ function saveProgress() {
   } catch (e) { /* ignore */ }
 }
 
-const week = () => WEEKS[weekIndex];
+const week = () => DATA[lang].current;
+const previousWeek = () => DATA[lang].previous;
 const grid = () => week().grids[levelIndex];
 let model = null, progress = null;
 let selection = { r: 0, c: 0, dir: "A" };
@@ -285,11 +400,15 @@ function bloomDecision(prev, solved) {
   return solved ? "keep" : "clear";
 }
 function bloomDelay(level, r, c) {
-  // Wave direction as dosage: Easy left to right, Medium bottom to
-  // top, Hard diagonally from bottom-left to top-right.
+  // Wave direction as dosage, by level index so both languages
+  // bloom alike: Easy/Facile left to right, Medium/Moyen bottom
+  // to top, Hard/Difficile diagonally bottom-left to top-right.
+  const idx = typeof level === "number" ? level
+    : (level === "Easy" || level === "Facile") ? 0
+    : (level === "Hard" || level === "Difficile") ? 2 : 1;
   let t;
-  if (level === "Easy") t = c / (SIZE - 1);
-  else if (level === "Hard") t = (c + (SIZE - 1 - r)) / (2 * (SIZE - 1));
+  if (idx === 0) t = c / (SIZE - 1);
+  else if (idx === 2) t = (c + (SIZE - 1 - r)) / (2 * (SIZE - 1));
   else t = (SIZE - 1 - r) / (SIZE - 1);
   return t * 1.0; // seconds of spread; + ~3s of bloom/settle = ~4s
 }
@@ -353,7 +472,7 @@ function drawFlower(f, open) {
 function buildBloom() {
   const overlay = $("bloom-overlay");
   overlay.innerHTML = "";
-  const level = grid().level;
+  const level = levelIndex;
   const cellPct = 100 / SIZE;
   const flowers = bloomSpots()
     .map(([r, c]) => ({ r, c, delay: bloomDelay(level, r, c), phase: bloomPhase(r, c) }))
@@ -434,10 +553,9 @@ function openGrid() {
 
 function render() {
   const w = week(), g = grid();
-  $("masthead-date").textContent = w.dateLabel + " · Week No. " + String(w.week).padStart(3, "0");
+  $("masthead-date").textContent = w.dateLabel + " · " + t().weekNo(w.week);
   $("grid-title").textContent = g.title;
-  $("level-note").textContent = "This grid: " + g.level.toLowerCase();
-  $("archive-note").hidden = weekIndex === latestIndex;
+  $("level-note").textContent = t().thisGrid(g.level);
 
   const levels = $("levels"); levels.innerHTML = "";
   w.grids.forEach((gg, i) => {
@@ -450,9 +568,9 @@ function render() {
 
   const entry = currentEntry();
   $("current-clue").innerHTML = entry
-    ? '<span class="num font-franklin">' + entry.number + ". " + (entry.word.dir === "A" ? "Across" : "Down") + "</span>"
+    ? '<span class="num font-franklin">' + entry.number + ". " + (entry.word.dir === "A" ? t().across : t().down) + "</span>"
       + escapeHtml(entry.word.clue) + ' <span class="len">(' + entry.word.answer.length + ")</span>"
-    : "Tap a cell.";
+    : t().tapCell;
   const inWord = new Set(entry ? entry.cells.map(([r, c]) => key(r, c)) : []);
 
   const gridEl = $("grid"); gridEl.innerHTML = "";
@@ -469,8 +587,7 @@ function render() {
     if (selection.r === r && selection.c === c) b.classList.add("selected");
     if (progress.wrong.has(k)) b.classList.add("wrong");
     if (progress.revealed.has(k)) b.classList.add("revealed");
-    b.setAttribute("aria-label", "Row " + (r + 1) + ", column " + (c + 1) + (letter ? ", letter " + letter : ", empty")
-      + (progress.locked.has(k) ? ", locked" : ""));
+    b.setAttribute("aria-label", t().cellAria(r, c, letter, progress.locked.has(k)));
     const num = model.numbers.get(k);
     b.innerHTML = (num ? '<span class="number font-franklin">' + num + "</span>" : "")
       + '<span class="letter font-franklin">' + letter + "</span>"
@@ -489,14 +606,12 @@ function render() {
   $("progress-fill").style.width = (total ? filled * 100 / total : 0) + "%";
   $("progress-track").setAttribute("aria-valuenow", filled);
   $("progress-track").setAttribute("aria-valuemax", total);
-  $("progress-text").textContent = filled + (filled === 1 ? " cell" : " cells") + " filled of " + total + (solved ? " · solved" : "");
+  $("progress-text").textContent = t().progress(filled, total, solved);
 
   $("solved-banner").hidden = !solved;
   if (solved) {
     const rev = progress.revealed.size;
-    $("solved-note").textContent = rev > 0
-      ? "Completed with " + rev + (rev === 1 ? " revealed letter." : " revealed letters.")
-      : "Without a single revealed letter.";
+    $("solved-note").textContent = rev > 0 ? t().solvedRevealed(rev) : t().solvedClean;
   }
   const bloom = bloomDecision(prevSolved, solved);
   if (bloom === "wave") playBloom();
@@ -507,14 +622,13 @@ function render() {
 
   renderClues($("clues-across"), model.across, entry);
   renderClues($("clues-down"), model.down, entry);
-  renderArchive();
 
   $("actions").hidden = !!confirmKind;
   $("confirm").hidden = !confirmKind;
   if (confirmKind) {
     $("confirm-text").textContent = confirmKind === "revealGrid"
-      ? "Reveal the whole grid?" : "Clear the whole grid, locked letters included?";
-    $("confirm-yes").textContent = confirmKind === "revealGrid" ? "Yes, reveal" : "Yes, clear";
+      ? t().confirmReveal : t().confirmClear;
+    $("confirm-yes").textContent = confirmKind === "revealGrid" ? t().yesReveal : t().yesClear;
   }
   saveProgress();
 }
@@ -527,7 +641,7 @@ function renderClues(ol, entries, active) {
     const b = document.createElement("button");
     b.type = "button";
     if (entry === active) b.className = "active";
-    b.setAttribute("aria-label", "Clue " + entry.number + ": " + entry.word.clue + " (" + entry.word.answer.length + " letters)");
+    b.setAttribute("aria-label", t().clueAria(entry.number, entry.word.clue, entry.word.answer.length));
     b.innerHTML = '<span class="n font-franklin">' + entry.number + '.</span>'
       + '<span class="t font-news">' + escapeHtml(entry.word.clue)
       + ' <span class="len">(' + entry.word.answer.length + ")</span></span>";
@@ -536,34 +650,70 @@ function renderClues(ol, entries, active) {
   });
 }
 
-function renderArchive() {
-  const body = $("archive-body"); body.innerHTML = "";
-  const past = WEEKS.map((w, i) => [w, i]).filter(([, i]) => i !== latestIndex).reverse();
-  if (!past.length) {
+function solvedCells(grid) {
+  const cells = new Map();
+  grid.words.forEach(w => {
+    [...w.answer].forEach((ch, i) => {
+      cells.set(key(w.row + (w.dir === "D" ? i : 0),
+                    w.col + (w.dir === "A" ? i : 0)), ch);
+    });
+  });
+  return cells;
+}
+function renderAnswers() {
+  const body = $("answers-body"); body.innerHTML = "";
+  const prev = previousWeek();
+  document.querySelector("section.answers").setAttribute("aria-label", t().answersAria);
+  if (!prev) {
+    $("answers-heading").textContent = t().answersNext;
     const p = document.createElement("p");
-    p.className = "empty font-news";
-    p.textContent = "The first week is on the page; the archive begins next Sunday, three grids at a time.";
+    p.className = "answers-note font-news";
+    p.textContent = t().answersNextNote;
     body.appendChild(p); return;
   }
-  const ul = document.createElement("ul");
-  past.forEach(([w, i]) => {
-    const li = document.createElement("li");
-    const parts = w.grids.map(g => {
-      const m = buildModel(g), p = loadProgress(w, g.level);
-      const filled = Object.keys(p.letters).filter(k => m.solution.has(k)).length;
-      const solved = [...m.solution].every(([k, ch]) => p.letters[k] === ch);
-      return g.level + (solved ? " solved" : " " + filled + "/" + m.solution.size);
-    });
-    li.innerHTML = '<div><p class="wtitle font-news">Week No. ' + String(w.week).padStart(3, "0")
-      + '<span class="wmeta font-franklin">' + w.dateLabel + '</span></p>'
-      + '<p class="wsub font-franklin">' + parts.join(" · ") + "</p></div>";
-    const b = document.createElement("button");
-    b.type = "button"; b.className = "action font-franklin";
-    b.textContent = weekIndex === i ? "On the page" : "Open";
-    b.onclick = () => { weekIndex = i; openGrid(); window.scrollTo({ top: 0, behavior: "smooth" }); };
-    li.appendChild(b); ul.appendChild(li);
+  $("answers-heading").textContent = t().answersLast;
+  const note = document.createElement("p");
+  note.className = "answers-note font-news";
+  note.textContent = t().answersNote(t().weekNo(prev.week), prev.dateLabel);
+  body.appendChild(note);
+  const wrap = document.createElement("div");
+  wrap.className = "answers-grids";
+  prev.grids.forEach(g => {
+    const fig = document.createElement("figure");
+    fig.className = "answer-figure";
+    const cap = document.createElement("figcaption");
+    cap.className = "font-franklin";
+    cap.innerHTML = escapeHtml(g.level) + ' <span class="atitle font-news">\u2014 '
+      + escapeHtml(g.title) + "</span>";
+    fig.appendChild(cap);
+    const cells = solvedCells(g);
+    const mini = document.createElement("div");
+    mini.className = "mini-grid";
+    mini.setAttribute("role", "img");
+    mini.setAttribute("aria-label", t().solvedGridAria(g.level, g.title));
+    for (let r = 0; r < SIZE; r++) for (let c = 0; c < SIZE; c++) {
+      const d = document.createElement("div");
+      const ch = cells.get(key(r, c));
+      d.className = "mini-cell font-franklin" + (ch ? "" : " block");
+      d.textContent = ch || "";
+      mini.appendChild(d);
+    }
+    fig.appendChild(mini);
+    wrap.appendChild(fig);
   });
-  body.appendChild(ul);
+  body.appendChild(wrap);
+}
+function pruneOldProgress() {
+  // Progress from weeks that have left the page leaves the device too.
+  try {
+    const keepEn = "lorem-crossword-" + DATA.en.current.date + "-";
+    const keepFr = "lorem-crossword-fr-" + DATA.fr.current.date + "-";
+    Object.keys(localStorage)
+      .filter(k => k.startsWith("lorem-crossword-")
+        && k !== "lorem-crossword-lang"
+        && !k.startsWith(keepEn) && !k.startsWith(keepFr))
+      .forEach(k => localStorage.removeItem(k));
+  } catch (e) { /* private mode */ }
 }
 
 function escapeHtml(s) {
@@ -623,7 +773,7 @@ function nextIncomplete(delta) {
     idx = (idx + delta + entries.length) % entries.length;
     if (!wordCorrect(entries[idx])) { selectEntry(entries[idx]); return; }
   }
-  notice("Every clue is complete.");
+  notice(t().everyClue);
 }
 function verify() {
   let right = 0, wrong = 0;
@@ -634,8 +784,8 @@ function verify() {
     else { progress.wrong.add(k); wrong++; }
   }
   notice(wrong === 0
-    ? (right ? "Checked: every filled letter stands." : "Nothing filled yet.")
-    : "Checked: " + wrong + (wrong === 1 ? " letter" : " letters") + " marked in red, the rest locked in place.");
+    ? (right ? t().checkedClean : t().checkedEmpty)
+    : t().checkedWrong(wrong));
   render(); focusKbd();
 }
 function revealCells(cells) {
@@ -662,7 +812,6 @@ $("confirm-yes").onclick = () => {
 $("replay-bloom").onclick = () => playBloom();
 $("prev-clue").onclick = () => nextIncomplete(-1);
 $("next-clue").onclick = () => nextIncomplete(1);
-$("back-latest").onclick = () => { weekIndex = latestIndex; openGrid(); window.scrollTo({ top: 0, behavior: "smooth" }); };
 
 const kbd = $("kbd");
 kbd.addEventListener("click", () => {
@@ -671,7 +820,7 @@ kbd.addEventListener("click", () => {
 });
 kbd.addEventListener("input", () => {
   const raw = kbd.value; kbd.value = "";
-  const last = raw.slice(-1).toUpperCase();
+  const last = raw.slice(-1).toUpperCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
   if (/^[A-Z]$/.test(last)) typeLetter(last);
 });
 kbd.addEventListener("keydown", (e) => {
@@ -691,6 +840,58 @@ kbd.addEventListener("keydown", (e) => {
   }
 });
 
+function renderLangButtons(container) {
+  container.innerHTML = "";
+  [["en", "English"], ["fr", "Fran\u00e7ais"]].forEach(([code, label]) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.textContent = label;
+    b.setAttribute("aria-pressed", code === lang ? "true" : "false");
+    b.onclick = () => setLanguage(code);
+    container.appendChild(b);
+  });
+}
+function renderStaticCopy() {
+  document.documentElement.lang = lang;
+  $("subtitle").textContent = t().subtitle;
+  $("level-label").textContent = t().levelLabel;
+  $("levels").setAttribute("aria-label", t().levelLabel);
+  $("lang-label").textContent = t().language;
+  $("lang-label-top").textContent = t().language;
+  $("langs").setAttribute("aria-label", t().language);
+  $("langs-top").setAttribute("aria-label", t().language);
+  $("solved-big").textContent = t().solvedBig;
+  $("replay-bloom").textContent = t().replay;
+  $("clues-across-heading").textContent = t().across;
+  $("clues-down-heading").textContent = t().down;
+  $("prev-clue").setAttribute("aria-label", t().prevClue);
+  $("next-clue").setAttribute("aria-label", t().nextClue);
+  $("grid").setAttribute("aria-label", t().gridLabel);
+  $("kbd").setAttribute("aria-label", t().kbdLabel);
+  $("progress-track").setAttribute("aria-label", t().progressLabel);
+  $("btn-check").textContent = t().check;
+  $("btn-reveal-letter").textContent = t().revealLetter;
+  $("btn-reveal-word").textContent = t().revealWord;
+  $("btn-reveal-grid").textContent = t().revealGrid;
+  $("btn-clear").textContent = t().clear;
+  $("confirm-no").textContent = t().keep;
+  $("footer-text").textContent = t().footer;
+  renderLangButtons($("langs"));
+  renderLangButtons($("langs-top"));
+}
+function setLanguage(code) {
+  if (code === lang) return;
+  saveProgress(); // the side being left keeps its progress
+  lang = code;
+  try { localStorage.setItem("lorem-crossword-lang", lang); } catch (e) { /* ignore */ }
+  notice("");
+  renderStaticCopy();
+  renderAnswers();
+  openGrid(); // same level, other language, its own progress
+}
+
+pruneOldProgress();
+renderStaticCopy();
+renderAnswers();
 openGrid();
 </script>
 </body>
