@@ -211,9 +211,6 @@ function reveal(board,r,c){
 }
 function isWon(board){return board.cells.every(x=>x.flower||x.open)}
 function budCount(board){return board.cells.filter(x=>x.bud).length}
-function markCleared(board){
- for(const cell of board.cells){cell.bud=cell.flower;if(cell.flower)cell.open=false;}
-}
 function resetSameField(board){
  for(const cell of board.cells){cell.open=false;cell.bud=false;}
  recount(board.cells,board.rows,board.cols);
@@ -292,7 +289,6 @@ if(typeof document!=="undefined"){
    over=st.status==="cleared"||st.status==="bloomed-by-step";
    started=st.status==="playing"||over;
    hitCell=(st.status==="bloomed-by-step"&&Number.isInteger(st.hit))?board.cells[st.hit]:null;
-   if(st.status==="cleared")markCleared(board);
   }else{
    board=makeBoard(level,seed);started=false;over=false;hitCell=null;seconds=0;layoutFixed=false;
   }
@@ -374,7 +370,6 @@ if(typeof document!=="undefined"){
   if(hit){
    for(const cell of board.cells)if(cell.flower){cell.open=true;cell.bud=false;}
   }else{
-   markCleared(board);
    const best=Number(localStorage.getItem(bestKey())||0);
    if(!best||seconds<best)localStorage.setItem(bestKey(),String(seconds));
    winBloom=true;clearTimeout(winBloomTimer);
@@ -398,7 +393,6 @@ if(typeof document!=="undefined"){
   if(over)return;
   const cell=board.cells[r*board.cols+c];
   if(cell.open)return;
-  if(!cell.bud&&budCount(board)>=board.flowerCount)return;
   cell.bud=!cell.bud;
   save();renderBoard();renderStatus();
  }
@@ -437,7 +431,7 @@ if(typeof document!=="undefined"){
  document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")save();});
 }
 if(typeof module!=="undefined"&&module.exports){
- module.exports={LEVELS,makeBoard,makeFirstStepSafe,reveal,isWon,budCount,weekSeed,neighbours,markCleared,resetSameField,stateFromBoard,boardFromState,recount};
+ module.exports={LEVELS,makeBoard,makeFirstStepSafe,reveal,isWon,budCount,weekSeed,neighbours,resetSameField,stateFromBoard,boardFromState,recount};
 }
 </script>
 </body>
