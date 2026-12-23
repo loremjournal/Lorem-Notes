@@ -82,8 +82,10 @@ body.rtl h1,body.rtl .subtitle,body.rtl .how,body.rtl footer{font-family:"Amiri"
 <div class="tools">
 <button type="button" class="tool" id="flag-mode" aria-pressed="false"></button>
 <button type="button" class="tool" id="new-field"></button>
+<button type="button" class="tool" id="same-field"></button>
 </div>
 <span id="best"></span>
+<span id="record"></span>
 </div>
 <p class="how" id="how"></p>
 <div class="lang-row">
@@ -103,7 +105,7 @@ const COPY={
  en:{dir:"ltr",title:"The Flower Field",subtitle:"A field of hidden flowers.",
   levelLabel:"Level",levels:{easy:"Easy",medium:"Medium",hard:"Hard"},
   flowersLeft:n=>`Flowers remaining · <b>${n}</b>`,time:s=>`Time · <b>${s}</b>`,
-  best:s=>s?`Best · <b>${s}</b>`:"",flag:"Mark a bud",newField:"New field",
+  best:s=>s?`Best · <b>${s}</b>`:"",record:(w,l)=>`Won · <b>${w}</b> &nbsp; Lost · <b>${l}</b>`,flag:"Mark a bud",newField:"New field",sameField:"Same field again",
   ready:"The field is waiting.",playing:"Walk gently.",
   lost:"A flower was waiting there.",won:"The whole field has bloomed.",
   how:"Tap a cell to step there. A number counts the flowers hidden around it. Long press, right-click, or Mark a bud to leave a bud where a flower is suspected. The first step is always safe.",
@@ -111,7 +113,7 @@ const COPY={
  fr:{dir:"ltr",title:"Le Champ de fleurs",subtitle:"Un champ de fleurs cachées.",
   levelLabel:"Niveau",levels:{easy:"Facile",medium:"Moyen",hard:"Difficile"},
   flowersLeft:n=>`Fleurs restantes · <b>${n}</b>`,time:s=>`Temps · <b>${s}</b>`,
-  best:s=>s?`Meilleur temps · <b>${s}</b>`:"",flag:"Marquer un bouton",newField:"Nouveau champ",
+  best:s=>s?`Meilleur temps · <b>${s}</b>`:"",record:(w,l)=>`Gagnées · <b>${w}</b> &nbsp; Perdues · <b>${l}</b>`,flag:"Marquer un bouton",newField:"Nouveau champ",sameField:"Rejouer le même champ",
   ready:"Le champ attend.",playing:"Avancer doucement.",
   lost:"Une fleur attendait là.",won:"Tout le champ a fleuri.",
   how:"Toucher une case pour y poser le pied. Un chiffre compte les fleurs cachées autour. Appui long, clic droit, ou Marquer un bouton pour laisser un bouton là où une fleur est soupçonnée. Le premier pas est toujours sûr.",
@@ -119,7 +121,7 @@ const COPY={
  ar:{dir:"rtl",title:"حقل الزهور",subtitle:"حقل من الزهور المختبئة.",
   levelLabel:"المستوى",levels:{easy:"سهل",medium:"متوسط",hard:"صعب"},
   flowersLeft:n=>`الزهور الباقية · <b>${n}</b>`,time:s=>`الوقت · <b>${s}</b>`,
-  best:s=>s?`أفضل وقت · <b>${s}</b>`:"",flag:"وضع برعم",newField:"حقل جديد",
+  best:s=>s?`أفضل وقت · <b>${s}</b>`:"",record:(w,l)=>`فوز · <b>${w}</b> &nbsp; خسارة · <b>${l}</b>`,flag:"وضع برعم",newField:"حقل جديد",sameField:"نفس الحقل مرة أخرى",
   ready:"الحقل في الانتظار.",playing:"خطوات هادئة.",
   lost:"كانت زهرة تنتظر هناك.",won:"أزهر الحقل كله.",
   how:"لمس خلية للخطو إليها. الرقم يعدّ الزهور المختبئة حولها. ضغط مطوّل أو نقر أيمن أو وضع برعم لترك برعم حيث تُشتبه زهرة. الخطوة الأولى آمنة دائمًا.",
@@ -127,7 +129,7 @@ const COPY={
  es:{dir:"ltr",title:"El campo de flores",subtitle:"Un campo de flores escondidas.",
   levelLabel:"Nivel",levels:{easy:"Fácil",medium:"Medio",hard:"Difícil"},
   flowersLeft:n=>`Flores restantes · <b>${n}</b>`,time:s=>`Tiempo · <b>${s}</b>`,
-  best:s=>s?`Mejor tiempo · <b>${s}</b>`:"",flag:"Marcar un capullo",newField:"Campo nuevo",
+  best:s=>s?`Mejor tiempo · <b>${s}</b>`:"",record:(w,l)=>`Ganadas · <b>${w}</b> &nbsp; Perdidas · <b>${l}</b>`,flag:"Marcar un capullo",newField:"Campo nuevo",sameField:"El mismo campo otra vez",
   ready:"El campo espera.",playing:"Pasos con cuidado.",
   lost:"Una flor esperaba allí.",won:"Todo el campo ha florecido.",
   how:"Tocar una casilla para pisarla. Un número cuenta las flores escondidas alrededor. Pulsación larga, clic derecho, o Marcar un capullo para dejar un capullo donde se sospecha una flor. El primer paso siempre es seguro.",
@@ -204,6 +206,11 @@ function reveal(board,r,c){
  }
  return opened;
 }
+function resetSameField(board){
+ const cells=board.cells.map(x=>({r:x.r,c:x.c,flower:x.flower,open:false,bud:false,count:0}));
+ recount(cells,board.rows,board.cols);
+ return{rows:board.rows,cols:board.cols,flowerCount:board.flowerCount,cells};
+}
 function isWon(board){return board.cells.every(x=>x.flower||x.open)}
 function budCount(board){return board.cells.filter(x=>x.bud).length}
 function flowerSVG(phase){
@@ -228,15 +235,26 @@ if(typeof document!=="undefined"){
  if(!COPY[lang])lang="en";
  let level=localStorage.getItem("flowerfield-level")||"easy";
  if(!LEVELS[level])level="easy";
- let board,started=false,over=false,flagMode=false,seconds=0,timerId=null,hitCell=null;
+ let board,started=false,over=false,flagMode=false,seconds=0,timerId=null,hitCell=null,layoutFixed=false;
  let winBloom=false,winBloomTimer=null;
  function newGame(){
   stopTimer();clearTimeout(winBloomTimer);winBloom=false;
   board=makeRandomBoard(level);
-  started=false;over=false;hitCell=null;seconds=0;
+  started=false;over=false;hitCell=null;seconds=0;layoutFixed=false;
+  renderBoard();renderStatus();
+ }
+ function sameGame(){
+  stopTimer();clearTimeout(winBloomTimer);winBloom=false;
+  board=resetSameField(board);
+  started=false;over=false;hitCell=null;seconds=0;layoutFixed=true;
   renderBoard();renderStatus();
  }
  function bestKey(){return`flowerfield-best-${level}`}
+ function recordKey(){return`flowerfield-record-${level}`}
+ function getRecord(){
+  try{const r=JSON.parse(localStorage.getItem(recordKey())||"{}");
+   return{won:r.won|0,lost:r.lost|0};}catch(e){return{won:0,lost:0};}
+ }
  function renderCopy(){
   const t=COPY[lang];
   document.documentElement.lang=lang;
@@ -247,6 +265,7 @@ if(typeof document!=="undefined"){
   $("level-label").textContent=t.levelLabel;
   $("flag-mode").textContent=t.flag;
   $("new-field").textContent=t.newField;
+  $("same-field").textContent=t.sameField;
   $("how").textContent=t.how;
   $("lang-label").textContent=t.langLabel;
   $("footer").textContent=t.footer;
@@ -271,6 +290,7 @@ if(typeof document!=="undefined"){
   $("timer").innerHTML=t.time(fmtTime(seconds));
   const best=Number(localStorage.getItem(bestKey())||0);
   $("best").innerHTML=t.best(best?fmtTime(best):"");
+  const rec=getRecord();$("record").innerHTML=t.record(rec.won,rec.lost);
   $("message").textContent=over?(hitCell?t.lost:t.won):(started?t.playing:t.ready);
   $("message").classList.toggle("won",over&&!hitCell);
  }
@@ -304,7 +324,10 @@ if(typeof document!=="undefined"){
   timerId=setInterval(()=>{seconds++;renderStatus();},1000);
  }
  function endGame(hit){
+  if(over)return;
   over=true;hitCell=hit;stopTimer();
+  const rec=getRecord();if(hit)rec.lost++;else rec.won++;
+  localStorage.setItem(recordKey(),JSON.stringify(rec));
   if(hit){
    for(const cell of board.cells)if(cell.flower){cell.open=true;cell.bud=false;}
   }else{
@@ -321,7 +344,7 @@ if(typeof document!=="undefined"){
   if(cell.open)return;
   if(flagMode){toggleBud(r,c);return;}
   if(cell.bud)return;
-  if(!started){makeFirstStepSafe(board,r,c);started=true;startTimer();}
+  if(!started){if(!layoutFixed)makeFirstStepSafe(board,r,c);started=true;startTimer();}
   if(cell.flower){endGame(cell);return;}
   reveal(board,r,c);
   if(isWon(board)){endGame(null);return;}
@@ -358,10 +381,11 @@ if(typeof document!=="undefined"){
   $("flag-mode").setAttribute("aria-pressed",String(flagMode));
  };
  $("new-field").onclick=()=>newGame();
+ $("same-field").onclick=()=>sameGame();
  renderCopy();newGame();
 }
 if(typeof module!=="undefined"&&module.exports){
- module.exports={LEVELS,COPY,makeBoard,makeRandomBoard,randomSeed,makeFirstStepSafe,reveal,isWon,budCount,neighbours,recount};
+ module.exports={LEVELS,COPY,makeBoard,makeRandomBoard,randomSeed,makeFirstStepSafe,resetSameField,reveal,isWon,budCount,neighbours,recount};
 }
 </script>
 </body>
