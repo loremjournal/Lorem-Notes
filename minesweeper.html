@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Flower Field — Lorem Journal</title>
-<meta name="description" content="A field of hidden flowers, every Sunday.">
+<meta name="description" content="A field of hidden flowers. A new field, whenever.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Libre+Franklin:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
@@ -17,7 +17,6 @@ main{max-width:760px;margin:0 auto;padding:0 16px 56px}
 header.masthead{border-top:4px double var(--text);border-bottom:4px double var(--text);margin-top:16px;padding:10px 0;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 16px;direction:ltr}
 .masthead .name{display:flex;align-items:center;gap:10px;font-family:"Libre Franklin",Arial,sans-serif;font-size:13px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;margin:0}
 .diamond{display:inline-block;width:10px;height:10px;transform:rotate(45deg);background:var(--accent);flex:none}
-.masthead .date{font-size:14px;color:var(--dim);margin:0}
 .title-row{margin-top:24px;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px}
 h1{font-size:40px;line-height:1.12;font-weight:600;margin:0}
 @media(min-width:640px){h1{font-size:52px}}
@@ -61,7 +60,6 @@ body.rtl h1,body.rtl .subtitle,body.rtl .how,body.rtl footer{font-family:"Amiri"
 <main>
 <header class="masthead">
 <p class="name"><span class="diamond" aria-hidden="true"></span>Lorem Journal</p>
-<p class="date" id="date-line"></p>
 </header>
 <div class="title-row">
 <div>
@@ -83,7 +81,7 @@ body.rtl h1,body.rtl .subtitle,body.rtl .how,body.rtl footer{font-family:"Amiri"
 <div class="status">
 <div class="tools">
 <button type="button" class="tool" id="flag-mode" aria-pressed="false"></button>
-<button type="button" class="tool" id="restart"></button>
+<button type="button" class="tool" id="new-field"></button>
 </div>
 <span id="best"></span>
 </div>
@@ -102,53 +100,47 @@ const LEVELS={
  hard:{rows:15,cols:15,flowers:40}
 };
 const COPY={
- en:{dir:"ltr",title:"The Flower Field",subtitle:"A field of hidden flowers, every Sunday.",
+ en:{dir:"ltr",title:"The Flower Field",subtitle:"A field of hidden flowers.",
   levelLabel:"Level",levels:{easy:"Easy",medium:"Medium",hard:"Hard"},
   flowersLeft:n=>`Flowers remaining · <b>${n}</b>`,time:s=>`Time · <b>${s}</b>`,
-  best:s=>s?`Best · <b>${s}</b>`:"",flag:"Mark a bud",restart:"Same field again",
+  best:s=>s?`Best · <b>${s}</b>`:"",flag:"Mark a bud",newField:"New field",
   ready:"The field is waiting.",playing:"Walk gently.",
   lost:"A flower was waiting there.",won:"The whole field has bloomed.",
   how:"Tap a cell to step there. A number counts the flowers hidden around it. Long press, right-click, or Mark a bud to leave a bud where a flower is suspected. The first step is always safe.",
-  langLabel:"Language",footer:"One field every Sunday — the same field for everyone, all week.",
-  week:(d,n)=>`${d} · Week No. ${n}`,locale:"en-GB"},
- fr:{dir:"ltr",title:"Le Champ de fleurs",subtitle:"Un champ de fleurs cachées, chaque dimanche.",
+  langLabel:"Language",footer:"A new field, whenever."},
+ fr:{dir:"ltr",title:"Le Champ de fleurs",subtitle:"Un champ de fleurs cachées.",
   levelLabel:"Niveau",levels:{easy:"Facile",medium:"Moyen",hard:"Difficile"},
   flowersLeft:n=>`Fleurs restantes · <b>${n}</b>`,time:s=>`Temps · <b>${s}</b>`,
-  best:s=>s?`Meilleur temps · <b>${s}</b>`:"",flag:"Marquer un bouton",restart:"Le même champ, encore",
+  best:s=>s?`Meilleur temps · <b>${s}</b>`:"",flag:"Marquer un bouton",newField:"Nouveau champ",
   ready:"Le champ attend.",playing:"Avancer doucement.",
   lost:"Une fleur attendait là.",won:"Tout le champ a fleuri.",
   how:"Toucher une case pour y poser le pied. Un chiffre compte les fleurs cachées autour. Appui long, clic droit, ou Marquer un bouton pour laisser un bouton là où une fleur est soupçonnée. Le premier pas est toujours sûr.",
-  langLabel:"Langue",footer:"Un champ chaque dimanche — le même champ pour tout le monde, toute la semaine.",
-  week:(d,n)=>`${d} · Semaine n° ${n}`,locale:"fr-FR"},
- ar:{dir:"rtl",title:"حقل الزهور",subtitle:"حقل من الزهور المختبئة، كل أحد.",
+  langLabel:"Langue",footer:"Un nouveau champ, quand on veut."},
+ ar:{dir:"rtl",title:"حقل الزهور",subtitle:"حقل من الزهور المختبئة.",
   levelLabel:"المستوى",levels:{easy:"سهل",medium:"متوسط",hard:"صعب"},
   flowersLeft:n=>`الزهور الباقية · <b>${n}</b>`,time:s=>`الوقت · <b>${s}</b>`,
-  best:s=>s?`أفضل وقت · <b>${s}</b>`:"",flag:"وضع برعم",restart:"الحقل نفسه مجددًا",
+  best:s=>s?`أفضل وقت · <b>${s}</b>`:"",flag:"وضع برعم",newField:"حقل جديد",
   ready:"الحقل في الانتظار.",playing:"خطوات هادئة.",
   lost:"كانت زهرة تنتظر هناك.",won:"أزهر الحقل كله.",
   how:"لمس خلية للخطو إليها. الرقم يعدّ الزهور المختبئة حولها. ضغط مطوّل أو نقر أيمن أو وضع برعم لترك برعم حيث تُشتبه زهرة. الخطوة الأولى آمنة دائمًا.",
-  langLabel:"اللغة",footer:"حقل واحد كل أحد — الحقل نفسه للجميع، طوال الأسبوع.",
-  week:(d,n)=>`${d} · الأسبوع رقم ${n}`,locale:"ar-EG"},
- es:{dir:"ltr",title:"El campo de flores",subtitle:"Un campo de flores escondidas, cada domingo.",
+  langLabel:"اللغة",footer:"حقل جديد، في أي وقت."},
+ es:{dir:"ltr",title:"El campo de flores",subtitle:"Un campo de flores escondidas.",
   levelLabel:"Nivel",levels:{easy:"Fácil",medium:"Medio",hard:"Difícil"},
   flowersLeft:n=>`Flores restantes · <b>${n}</b>`,time:s=>`Tiempo · <b>${s}</b>`,
-  best:s=>s?`Mejor tiempo · <b>${s}</b>`:"",flag:"Marcar un capullo",restart:"El mismo campo, otra vez",
+  best:s=>s?`Mejor tiempo · <b>${s}</b>`:"",flag:"Marcar un capullo",newField:"Campo nuevo",
   ready:"El campo espera.",playing:"Pasos con cuidado.",
   lost:"Una flor esperaba allí.",won:"Todo el campo ha florecido.",
   how:"Tocar una casilla para pisarla. Un número cuenta las flores escondidas alrededor. Pulsación larga, clic derecho, o Marcar un capullo para dejar un capullo donde se sospecha una flor. El primer paso siempre es seguro.",
-  langLabel:"Idioma",footer:"Un campo cada domingo — el mismo campo para todas las personas, toda la semana.",
-  week:(d,n)=>`${d} · Semana n.º ${n}`,locale:"es-ES"}
+  langLabel:"Idioma",footer:"Un campo nuevo, cuando se quiera."}
 };
 const LANGS=[["en","English"],["fr","Français"],["ar","العربية"],["es","Español"]];
 
 function mulberry32(seed){let a=seed>>>0;return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
-function weekSeed(date){
- const d=new Date(Date.UTC(date.getFullYear(),date.getMonth(),date.getDate()));
- const day=(d.getUTCDay()+6)%7; d.setUTCDate(d.getUTCDate()-day+3);
- const firstThursday=new Date(Date.UTC(d.getUTCFullYear(),0,4));
- const fday=(firstThursday.getUTCDay()+6)%7; firstThursday.setUTCDate(firstThursday.getUTCDate()-fday+3);
- const week=1+Math.round((d-firstThursday)/(7*86400000));
- return{seed:d.getUTCFullYear()*100+week,week,year:d.getUTCFullYear()};
+function randomSeed(){
+ if(typeof crypto!=="undefined"&&crypto.getRandomValues){
+  const a=new Uint32Array(1);crypto.getRandomValues(a);return a[0];
+ }
+ return Math.floor(Math.random()*4294967296);
 }
 function neighbours(rows,cols,r,c){
  const out=[];
@@ -172,6 +164,9 @@ function makeBoard(levelKey,seed){
  recount(cells,rows,cols);
  return{rows,cols,flowerCount:flowers,cells};
 }
+function makeRandomBoard(levelKey,seed){
+ return makeBoard(levelKey,seed===undefined?randomSeed():seed);
+}
 function recount(cells,rows,cols){
  for(const cell of cells){
   cell.count=neighbours(rows,cols,cell.r,cell.c)
@@ -181,7 +176,7 @@ function recount(cells,rows,cols){
 function makeFirstStepSafe(board,r,c){
  const{rows,cols,cells}=board;
  const zone=new Set([[r,c],...neighbours(rows,cols,r,c)].map(([a,b])=>a*cols+b));
- const rng=mulberry32(987654321+r*100+c);
+ const rng=mulberry32(randomSeed());
  for(const i of zone){
   if(!cells[i].flower)continue;
   cells[i].flower=false;
@@ -211,30 +206,6 @@ function reveal(board,r,c){
 }
 function isWon(board){return board.cells.every(x=>x.flower||x.open)}
 function budCount(board){return board.cells.filter(x=>x.bud).length}
-function resetSameField(board){
- for(const cell of board.cells){cell.open=false;cell.bud=false;}
- recount(board.cells,board.rows,board.cols);
- return board;
-}
-function stateFromBoard(board,meta){
- const idx=pred=>board.cells.filter(pred).map(x=>x.r*board.cols+x.c);
- return{v:1,seed:meta.seed,level:meta.level,flowers:idx(x=>x.flower),
-  open:idx(x=>x.open),buds:idx(x=>x.bud),status:meta.status,
-  seconds:meta.seconds,hit:meta.hit,layoutFixed:!!meta.layoutFixed};
-}
-function boardFromState(levelKey,st){
- const{rows,cols,flowers}=LEVELS[levelKey];
- if(!st||!Array.isArray(st.flowers)||st.flowers.length!==flowers)return null;
- const fset=new Set(st.flowers),oset=new Set(st.open||[]),bset=new Set(st.buds||[]);
- if([...fset].some(i=>!Number.isInteger(i)||i<0||i>=rows*cols))return null;
- const cells=[];
- for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){
-  const i=r*cols+c;
-  cells.push({r,c,flower:fset.has(i),open:oset.has(i),bud:bset.has(i),count:0});
- }
- recount(cells,rows,cols);
- return{rows,cols,flowerCount:flowers,cells};
-}
 function flowerSVG(phase){
  let petals="";
  for(let a=0;a<5;a++){
@@ -257,45 +228,14 @@ if(typeof document!=="undefined"){
  if(!COPY[lang])lang="en";
  let level=localStorage.getItem("flowerfield-level")||"easy";
  if(!LEVELS[level])level="easy";
- const{seed,week}=weekSeed(new Date());
  let board,started=false,over=false,flagMode=false,seconds=0,timerId=null,hitCell=null;
- let layoutFixed=false,winBloom=false,winBloomTimer=null;
- function stateKey(lv){return`flowerfield-state-${seed}-${lv||level}`}
- function status(){return over?(hitCell?"bloomed-by-step":"cleared"):(started?"playing":"waiting")}
- function save(){
-  if(!board)return;
-  try{localStorage.setItem(stateKey(),JSON.stringify(stateFromBoard(board,{
-   seed,level,status:status(),seconds,
-   hit:hitCell?hitCell.r*board.cols+hitCell.c:null,layoutFixed})));}catch(e){}
- }
- function pruneOldStates(){
-  try{
-   const keep=new Set(Object.keys(LEVELS).map(lv=>stateKey(lv)));
-   for(let i=localStorage.length-1;i>=0;i--){
-    const k=localStorage.key(i);
-    if(k&&k.startsWith("flowerfield-state-")&&!keep.has(k))localStorage.removeItem(k);
-   }
-  }catch(e){}
- }
- function loadLevel(){
+ let winBloom=false,winBloomTimer=null;
+ function newGame(){
   stopTimer();clearTimeout(winBloomTimer);winBloom=false;
-  let st=null;
-  try{st=JSON.parse(localStorage.getItem(stateKey())||"null");}catch(e){}
-  const restored=st&&st.seed===seed?boardFromState(level,st):null;
-  if(restored){
-   board=restored;
-   seconds=Math.max(0,Number(st.seconds)||0);
-   layoutFixed=!!st.layoutFixed||st.status!=="waiting";
-   over=st.status==="cleared"||st.status==="bloomed-by-step";
-   started=st.status==="playing"||over;
-   hitCell=(st.status==="bloomed-by-step"&&Number.isInteger(st.hit))?board.cells[st.hit]:null;
-  }else{
-   board=makeBoard(level,seed);started=false;over=false;hitCell=null;seconds=0;layoutFixed=false;
-  }
+  board=makeRandomBoard(level);
+  started=false;over=false;hitCell=null;seconds=0;
   renderBoard();renderStatus();
-  if(started&&!over)startTimer();
  }
-
  function bestKey(){return`flowerfield-best-${level}`}
  function renderCopy(){
   const t=COPY[lang];
@@ -306,17 +246,15 @@ if(typeof document!=="undefined"){
   $("subtitle").textContent=t.subtitle;
   $("level-label").textContent=t.levelLabel;
   $("flag-mode").textContent=t.flag;
-  $("restart").textContent=t.restart;
+  $("new-field").textContent=t.newField;
   $("how").textContent=t.how;
   $("lang-label").textContent=t.langLabel;
   $("footer").textContent=t.footer;
-  const dateStr=new Date().toLocaleDateString(t.locale,{weekday:"long",day:"numeric",month:"long",year:"numeric"});
-  $("date-line").textContent=t.week(dateStr,String(week).padStart(3,"0"));
   const lv=$("levels");lv.innerHTML="";
   for(const key of Object.keys(LEVELS)){
    const b=document.createElement("button");b.type="button";b.textContent=t.levels[key];
    b.setAttribute("aria-pressed",String(key===level));
-   b.onclick=()=>{save();level=key;localStorage.setItem("flowerfield-level",key);loadLevel();renderCopy();renderStatus();};
+   b.onclick=()=>{level=key;localStorage.setItem("flowerfield-level",key);renderCopy();newGame();};
    lv.appendChild(b);
   }
   const lg=$("langs");lg.innerHTML="";
@@ -363,7 +301,7 @@ if(typeof document!=="undefined"){
  function stopTimer(){if(timerId){clearInterval(timerId);timerId=null;}}
  function startTimer(){
   stopTimer();
-  timerId=setInterval(()=>{seconds++;save();renderStatus();},1000);
+  timerId=setInterval(()=>{seconds++;renderStatus();},1000);
  }
  function endGame(hit){
   over=true;hitCell=hit;stopTimer();
@@ -375,7 +313,7 @@ if(typeof document!=="undefined"){
    winBloom=true;clearTimeout(winBloomTimer);
    winBloomTimer=setTimeout(()=>{winBloom=false;renderBoard();},2400);
   }
-  save();renderBoard();renderStatus();
+  renderBoard();renderStatus();
  }
  function step(r,c){
   if(over)return;
@@ -383,24 +321,18 @@ if(typeof document!=="undefined"){
   if(cell.open)return;
   if(flagMode){toggleBud(r,c);return;}
   if(cell.bud)return;
-  if(!started){if(!layoutFixed){makeFirstStepSafe(board,r,c);layoutFixed=true;}started=true;startTimer();}
+  if(!started){makeFirstStepSafe(board,r,c);started=true;startTimer();}
   if(cell.flower){endGame(cell);return;}
   reveal(board,r,c);
   if(isWon(board)){endGame(null);return;}
-  save();renderBoard();renderStatus();
+  renderBoard();renderStatus();
  }
  function toggleBud(r,c){
   if(over)return;
   const cell=board.cells[r*board.cols+c];
   if(cell.open)return;
   cell.bud=!cell.bud;
-  save();renderBoard();renderStatus();
- }
- function restartSameField(){
-  clearTimeout(winBloomTimer);winBloom=false;
-  resetSameField(board);
-  started=false;over=false;hitCell=null;seconds=0;layoutFixed=true;stopTimer();
-  save();renderBoard();renderStatus();
+  renderBoard();renderStatus();
  }
  let pressTimer=null,longPressed=false;
  const boardEl=$("board");
@@ -425,13 +357,11 @@ if(typeof document!=="undefined"){
   flagMode=!flagMode;
   $("flag-mode").setAttribute("aria-pressed",String(flagMode));
  };
- $("restart").onclick=()=>restartSameField();
- pruneOldStates();renderCopy();loadLevel();
- window.addEventListener("beforeunload",save);
- document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")save();});
+ $("new-field").onclick=()=>newGame();
+ renderCopy();newGame();
 }
 if(typeof module!=="undefined"&&module.exports){
- module.exports={LEVELS,makeBoard,makeFirstStepSafe,reveal,isWon,budCount,weekSeed,neighbours,resetSameField,stateFromBoard,boardFromState,recount};
+ module.exports={LEVELS,COPY,makeBoard,makeRandomBoard,randomSeed,makeFirstStepSafe,reveal,isWon,budCount,neighbours,recount};
 }
 </script>
 </body>

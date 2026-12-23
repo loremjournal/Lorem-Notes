@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Every Sunday — Crossword &amp; Flower Field</title>
-<meta name="description" content="The Weekly Crossword and The Flower Field, every Sunday.">
+<title>Crossword &amp; Flower Field — Lorem Journal</title>
+<meta name="description" content="The Weekly Crossword, every Sunday. The Flower Field, a new field whenever.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Libre+Franklin:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
@@ -19,8 +19,6 @@ header.masthead{border-top:4px double var(--text);border-bottom:4px double var(-
 .diamond{display:inline-block;width:10px;height:10px;transform:rotate(45deg);background:var(--accent);vertical-align:middle}
 h1{font-size:15px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;margin:0;font-family:"Libre Franklin","Helvetica Neue",Arial,sans-serif}
 h1 .diamond{margin:0 14px}
-.subtitle{font-size:20px;font-style:italic;color:var(--dim);text-align:center;margin:26px 0 6px}
-@media(min-width:640px){.subtitle{font-size:23px}}
 .cards{display:grid;grid-template-columns:1fr;gap:18px;margin-top:26px}
 @media(min-width:720px){.cards{grid-template-columns:1fr 1fr;gap:24px}}
 a.card{display:block;text-decoration:none;color:var(--text);border:1px solid var(--text);background:var(--bg);padding:22px 22px 20px;transition:background .18s ease,transform .18s ease,box-shadow .18s ease}
@@ -39,30 +37,30 @@ footer .line{font-size:15px;font-style:italic;color:var(--dim);margin:0}
 .langs button{border:none;background:none;cursor:pointer;font-family:"Newsreader",Georgia,serif;font-size:16px;color:var(--dim);padding:4px 2px;border-bottom:1px solid transparent}
 .langs button:hover{color:var(--text)}
 .langs button[aria-pressed="true"]{color:var(--text);border-bottom-color:var(--accent)}
-[dir="rtl"] body,[dir="rtl"] .subtitle,[dir="rtl"] .card .sub,[dir="rtl"] .card .detail,[dir="rtl"] footer .line{font-family:"Amiri","Newsreader",Georgia,serif}
+[dir="rtl"] body,[dir="rtl"] .card .sub,[dir="rtl"] .card .detail,[dir="rtl"] footer .line{font-family:"Amiri","Newsreader",Georgia,serif}
 </style>
 </head>
 <body>
 <main>
-<header class="masthead"><h1><span class="diamond"></span><span data-i18n="masthead">Every Sunday</span><span class="diamond"></span></h1></header>
+<header class="masthead"><h1><span class="diamond"></span><span data-i18n="masthead">Lorem Journal</span><span class="diamond"></span></h1></header>
 <div class="cards">
 <a class="card" href="crossword.html">
 <span class="motif" id="motif-crossword" aria-hidden="true"></span>
 <h2>The Weekly Crossword</h2>
-<p class="sub" data-i18n="cwSub">Three grids, four languages.</p>
+<p class="sub" data-i18n="cwSub">Every Sunday. Three grids, four languages.</p>
 <p class="detail" data-i18n="cwDetail">Easy · Medium · Hard — answers next Sunday, then they leave the page.</p>
 <span class="open" data-i18n="cwOpen">Open the crossword →</span>
 </a>
 <a class="card" href="minesweeper.html">
 <span class="motif" id="motif-field" aria-hidden="true"></span>
 <h2>The Flower Field</h2>
-<p class="sub" data-i18n="ffSub">Hidden flowers, no explosions.</p>
-<p class="detail" data-i18n="ffDetail">Numbers count the flowers sleeping nearby.</p>
+<p class="sub" data-i18n="ffSub">A new field, whenever.</p>
+<p class="detail" data-i18n="ffDetail">Easy · Medium · Hard — numbers count the flowers hidden nearby.</p>
 <span class="open" data-i18n="ffOpen">Enter the field →</span>
 </a>
 </div>
 <footer>
-<p class="line" data-i18n="footer">New grids and a new field every Sunday morning.</p>
+<p class="line" data-i18n="footer">New crossword grids every Sunday morning. A new field, whenever.</p>
 <p class="lang-label" data-i18n="langLabel">Language</p>
 <div class="langs" id="langs">
 <button type="button" data-lang="en">English</button>
@@ -75,10 +73,10 @@ footer .line{font-size:15px;font-style:italic;color:var(--dim);margin:0}
 <script>
 "use strict";
 var I18N={
-en:{masthead:"Every Sunday",cwSub:"Three grids, four languages.",cwDetail:"Easy · Medium · Hard — answers next Sunday, then they leave the page.",cwOpen:"Open the crossword →",ffSub:"Hidden flowers, no explosions.",ffDetail:"Numbers count the flowers sleeping nearby.",ffOpen:"Enter the field →",footer:"New grids and a new field every Sunday morning.",langLabel:"Language"},
-fr:{masthead:"Chaque dimanche",cwSub:"Trois grilles, quatre langues.",cwDetail:"Facile · Moyen · Difficile — réponses dimanche prochain, puis elles quittent la page.",cwOpen:"Ouvrir le mot croisé →",ffSub:"Des fleurs cachées, aucune explosion.",ffDetail:"Les chiffres comptent les fleurs qui dorment à côté.",ffOpen:"Entrer dans le champ →",footer:"Nouvelles grilles et nouveau champ chaque dimanche matin.",langLabel:"Langue"},
-ar:{masthead:"كل أحد",cwSub:"ثلاث شبكات، أربع لغات.",cwDetail:"سهل · متوسط · صعب — الإجابات الأحد المقبل، ثم تغادر الصفحة.",cwOpen:"افتح الكلمات المتقاطعة ←",ffSub:"زهور مختبئة، بلا انفجارات.",ffDetail:"الأرقام تعدّ الزهور النائمة في الجوار.",ffOpen:"ادخل الحقل ←",footer:"شبكات جديدة وحقل جديد كل صباح أحد.",langLabel:"اللغة"},
-es:{masthead:"Cada domingo",cwSub:"Tres rejillas, cuatro idiomas.",cwDetail:"Fácil · Medio · Difícil — respuestas el próximo domingo, luego dejan la página.",cwOpen:"Abrir el crucigrama →",ffSub:"Flores escondidas, sin explosiones.",ffDetail:"Los números cuentan las flores que duermen cerca.",ffOpen:"Entrar en el campo →",footer:"Rejillas nuevas y un campo nuevo cada domingo por la mañana.",langLabel:"Idioma"}
+en:{masthead:"Lorem Journal",cwSub:"Every Sunday. Three grids, four languages.",cwDetail:"Easy · Medium · Hard — answers next Sunday, then they leave the page.",cwOpen:"Open the crossword →",ffSub:"A new field, whenever.",ffDetail:"Easy · Medium · Hard — numbers count the flowers hidden nearby.",ffOpen:"Enter the field →",footer:"New crossword grids every Sunday morning. A new field, whenever.",langLabel:"Language"},
+fr:{masthead:"Lorem Journal",cwSub:"Chaque dimanche. Trois grilles, quatre langues.",cwDetail:"Facile · Moyen · Difficile — réponses dimanche prochain, puis elles quittent la page.",cwOpen:"Ouvrir le mot croisé →",ffSub:"Un nouveau champ, quand on veut.",ffDetail:"Facile · Moyen · Difficile — les chiffres comptent les fleurs cachées à côté.",ffOpen:"Entrer dans le champ →",footer:"Nouvelles grilles du mot croisé chaque dimanche matin. Un nouveau champ, quand on veut.",langLabel:"Langue"},
+ar:{masthead:"Lorem Journal",cwSub:"كل أحد. ثلاث شبكات، أربع لغات.",cwDetail:"سهل · متوسط · صعب — الإجابات الأحد المقبل، ثم تغادر الصفحة.",cwOpen:"افتح الكلمات المتقاطعة ←",ffSub:"حقل جديد، في أي وقت.",ffDetail:"سهل · متوسط · صعب — الأرقام تعدّ الزهور المختبئة في الجوار.",ffOpen:"ادخل الحقل ←",footer:"شبكات كلمات متقاطعة جديدة كل صباح أحد. حقل جديد، في أي وقت.",langLabel:"اللغة"},
+es:{masthead:"Lorem Journal",cwSub:"Cada domingo. Tres rejillas, cuatro idiomas.",cwDetail:"Fácil · Medio · Difícil — respuestas el próximo domingo, luego dejan la página.",cwOpen:"Abrir el crucigrama →",ffSub:"Un campo nuevo, cuando se quiera.",ffDetail:"Fácil · Medio · Difícil — los números cuentan las flores escondidas cerca.",ffOpen:"Entrar en el campo →",footer:"Rejillas nuevas del crucigrama cada domingo por la mañana. Un campo nuevo, cuando se quiera.",langLabel:"Idioma"}
 };
 function flower(cx,cy,R){
   var s="";
