@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Crossword &amp; Flower Field — Lorem Journal</title>
 <meta name="description" content="The Weekly Crossword, every Sunday. The Flower Field, a new field whenever.">
+<meta property="og:title" content="Crossword &amp; Flower Field — Lorem Journal">
+<meta property="og:description" content="The Weekly Crossword, every Sunday. The Flower Field, a new field whenever.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://loremjournal.github.io/Lorem-Notes/sunday.html">
+<meta property="og:image" content="https://loremjournal.github.io/Lorem-Notes/linktree-sunday-thumb.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Libre+Franklin:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
@@ -73,10 +79,10 @@ footer .line{font-size:15px;font-style:italic;color:var(--dim);margin:0}
 <script>
 "use strict";
 var I18N={
-en:{masthead:"Lorem Journal",cwSub:"Every Sunday. Three grids, four languages.",cwDetail:"Easy · Medium · Hard — answers next Sunday, then they leave the page.",cwOpen:"Open the crossword →",ffSub:"A new field, whenever.",ffDetail:"Easy · Medium · Hard — numbers count the flowers hidden nearby.",ffOpen:"Enter the field →",footer:"New crossword grids every Sunday morning. A new field, whenever.",langLabel:"Language"},
-fr:{masthead:"Lorem Journal",cwSub:"Chaque dimanche. Trois grilles, quatre langues.",cwDetail:"Facile · Moyen · Difficile — réponses dimanche prochain, puis elles quittent la page.",cwOpen:"Ouvrir le mot croisé →",ffSub:"Un nouveau champ, quand on veut.",ffDetail:"Facile · Moyen · Difficile — les chiffres comptent les fleurs cachées à côté.",ffOpen:"Entrer dans le champ →",footer:"Nouvelles grilles du mot croisé chaque dimanche matin. Un nouveau champ, quand on veut.",langLabel:"Langue"},
-ar:{masthead:"Lorem Journal",cwSub:"كل أحد. ثلاث شبكات، أربع لغات.",cwDetail:"سهل · متوسط · صعب — الإجابات الأحد المقبل، ثم تغادر الصفحة.",cwOpen:"افتح الكلمات المتقاطعة ←",ffSub:"حقل جديد، في أي وقت.",ffDetail:"سهل · متوسط · صعب — الأرقام تعدّ الزهور المختبئة في الجوار.",ffOpen:"ادخل الحقل ←",footer:"شبكات كلمات متقاطعة جديدة كل صباح أحد. حقل جديد، في أي وقت.",langLabel:"اللغة"},
-es:{masthead:"Lorem Journal",cwSub:"Cada domingo. Tres rejillas, cuatro idiomas.",cwDetail:"Fácil · Medio · Difícil — respuestas el próximo domingo, luego dejan la página.",cwOpen:"Abrir el crucigrama →",ffSub:"Un campo nuevo, cuando se quiera.",ffDetail:"Fácil · Medio · Difícil — los números cuentan las flores escondidas cerca.",ffOpen:"Entrar en el campo →",footer:"Rejillas nuevas del crucigrama cada domingo por la mañana. Un campo nuevo, cuando se quiera.",langLabel:"Idioma"}
+en:{masthead:"Lorem Journal",cwSub:"Every Sunday. Three grids, four languages.",cwDetail:"Easy · Medium · Hard — answers next Sunday, then they leave the page.",cwOpen:"Open the crossword →",ffSub:"A new field, whenever.",ffDetail:"Easy · Medium · Hard — numbers count the flowers hidden nearby.",ffOpen:"Enter the field →",chTitle:"The Chronicles",chSub:"Notes, in four languages.",chDetail:"Short texts, kept here, away from the noise.",chOpen:"Read the chronicles →",footer:"New crossword grids every Sunday morning. A new field, whenever.",langLabel:"Language"},
+fr:{masthead:"Lorem Journal",cwSub:"Chaque dimanche. Trois grilles, quatre langues.",cwDetail:"Facile · Moyen · Difficile — réponses dimanche prochain, puis elles quittent la page.",cwOpen:"Ouvrir le mot croisé →",ffSub:"Un nouveau champ, quand on veut.",ffDetail:"Facile · Moyen · Difficile — les chiffres comptent les fleurs cachées à côté.",ffOpen:"Entrer dans le champ →",chTitle:"Les Chroniques",chSub:"Des notes, en quatre langues.",chDetail:"Des textes courts, gardés ici, loin du bruit.",chOpen:"Lire les chroniques →",footer:"Nouvelles grilles du mot croisé chaque dimanche matin. Un nouveau champ, quand on veut.",langLabel:"Langue"},
+ar:{masthead:"Lorem Journal",cwSub:"كل أحد. ثلاث شبكات، أربع لغات.",cwDetail:"سهل · متوسط · صعب — الإجابات الأحد المقبل، ثم تغادر الصفحة.",cwOpen:"افتح الكلمات المتقاطعة ←",ffSub:"حقل جديد، في أي وقت.",ffDetail:"سهل · متوسط · صعب — الأرقام تعدّ الزهور المختبئة في الجوار.",ffOpen:"ادخل الحقل ←",chTitle:"المدوّنات",chSub:"ملاحظات، بأربع لغات.",chDetail:"نصوص قصيرة، محفوظة هنا، بعيدًا عن الضجيج.",chOpen:"اقرأ المدوّنات ←",footer:"شبكات كلمات متقاطعة جديدة كل صباح أحد. حقل جديد، في أي وقت.",langLabel:"اللغة"},
+es:{masthead:"Lorem Journal",cwSub:"Cada domingo. Tres rejillas, cuatro idiomas.",cwDetail:"Fácil · Medio · Difícil — respuestas el próximo domingo, luego dejan la página.",cwOpen:"Abrir el crucigrama →",ffSub:"Un campo nuevo, cuando se quiera.",ffDetail:"Fácil · Medio · Difícil — los números cuentan las flores escondidas cerca.",ffOpen:"Entrar en el campo →",chTitle:"Las Crónicas",chSub:"Notas, en cuatro idiomas.",chDetail:"Textos cortos, guardados aquí, lejos del ruido.",chOpen:"Leer las crónicas →",footer:"Rejillas nuevas del crucigrama cada domingo por la mañana. Un campo nuevo, cuando se quiera.",langLabel:"Idioma"}
 };
 function flower(cx,cy,R){
   var s="";
